@@ -143,6 +143,7 @@ const AcademicCounselingPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
+      <main id="main-content">
 
       {/* Hero Section */}
       <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
@@ -307,7 +308,7 @@ const AcademicCounselingPage = () => {
                       to={course.link}
                       className="flex-1 btn-accent text-center inline-flex items-center justify-center gap-2 group/btn"
                     >
-                      Learn More
+                      Learn More<span className="sr-only"> about {course.title}</span>
                       <ArrowRight
                         size={16}
                         className="group-hover/btn:translate-x-1 transition-transform"
@@ -407,6 +408,7 @@ const AcademicCounselingPage = () => {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

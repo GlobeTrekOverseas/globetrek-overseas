@@ -71,7 +71,7 @@ const STATIC_META: Record<string, StaticMeta> = {
   },
 };
 
-const SHORT_COUNTRY_NAME: Record<string, string> = {
+export const SHORT_COUNTRY_NAME: Record<string, string> = {
   uk: "the UK",
   usa: "the USA",
 };
@@ -82,7 +82,8 @@ const NOT_FOUND: StaticMeta = {
   noindex: true,
 };
 
-function resolveMeta(rawPath: string): PageMeta | null {
+/** Title, description and canonical path for a URL path; null for blog posts (they set their own). */
+export function resolveMeta(rawPath: string): PageMeta | null {
   const path = rawPath.length > 1 ? rawPath.replace(/\/+$/, "") : rawPath;
 
   if (STATIC_META[path]) return { ...STATIC_META[path], path };

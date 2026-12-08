@@ -94,9 +94,9 @@ const Footer = () => {
 
           {/* Services */}
           <div>
-            <h4 className="font-heading font-bold text-lg mb-4">
+            <h2 className="font-heading font-bold text-lg mb-4">
               Our Services
-            </h4>
+            </h2>
             <ul className="space-y-3">
               {footerLinks.services.map((link) => (
                 <li key={link.name}>
@@ -113,9 +113,9 @@ const Footer = () => {
 
           {/* Destinations */}
           <div>
-            <h4 className="font-heading font-bold text-lg mb-4">
+            <h2 className="font-heading font-bold text-lg mb-4">
               Destinations
-            </h4>
+            </h2>
             <ul className="space-y-3">
               {footerLinks.destinations.map((link) => (
                 <li key={link.name}>
@@ -132,7 +132,7 @@ const Footer = () => {
 
           {/* Company */}
           <div>
-            <h4 className="font-heading font-bold text-lg mb-4">Company</h4>
+            <h2 className="font-heading font-bold text-lg mb-4">Company</h2>
             <ul className="space-y-3">
               {footerLinks.company.map((link) => (
                 <li key={link.name}>

@@ -160,11 +160,11 @@ const ConsultationPopup = ({ isOpen, onClose }: ConsultationPopupProps) => {
           {/* Row 1: Name & Email */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
             <div className="space-y-2">
-              <Label htmlFor="fullName" className="text-sm font-medium">
+              <Label htmlFor="consult-name" className="text-sm font-medium">
                 Full Name <span className="text-destructive">*</span>
               </Label>
               <Input
-                id="fullName"
+                id="consult-name"
                 placeholder="Enter your full name"
                 value={formData.fullName}
                 onChange={(e) =>
@@ -175,11 +175,11 @@ const ConsultationPopup = ({ isOpen, onClose }: ConsultationPopupProps) => {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="email" className="text-sm font-medium">
+              <Label htmlFor="consult-email" className="text-sm font-medium">
                 Email Address <span className="text-destructive">*</span>
               </Label>
               <Input
-                id="email"
+                id="consult-email"
                 type="email"
                 placeholder="your@email.com"
                 value={formData.email}
@@ -195,11 +195,11 @@ const ConsultationPopup = ({ isOpen, onClose }: ConsultationPopupProps) => {
           {/* Row 2: Contact & Destination */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
             <div className="space-y-2">
-              <Label htmlFor="contact" className="text-sm font-medium">
+              <Label htmlFor="consult-phone" className="text-sm font-medium">
                 Contact Number <span className="text-destructive">*</span>
               </Label>
               <Input
-                id="contact"
+                id="consult-phone"
                 type="tel"
                 placeholder="+91 XXXXX XXXXX"
                 value={formData.contact}
@@ -211,7 +211,7 @@ const ConsultationPopup = ({ isOpen, onClose }: ConsultationPopupProps) => {
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-sm font-medium">
+              <Label htmlFor="consult-destination" className="text-sm font-medium">
                 Preferred Study Destination{" "}
                 <span className="text-destructive">*</span>
               </Label>
@@ -222,7 +222,7 @@ const ConsultationPopup = ({ isOpen, onClose }: ConsultationPopupProps) => {
                 }
                 required
               >
-                <SelectTrigger className="bg-background/50 border-primary/20">
+                <SelectTrigger id="consult-destination" className="bg-background/50 border-primary/20">
                   <SelectValue placeholder="Select destination" />
                 </SelectTrigger>
                 <SelectContent>
@@ -239,7 +239,7 @@ const ConsultationPopup = ({ isOpen, onClose }: ConsultationPopupProps) => {
           {/* Row 3: Timeline & Counselling Mode */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
             <div className="space-y-2">
-              <Label className="text-sm font-medium">
+              <Label htmlFor="consult-start" className="text-sm font-medium">
                 When would you like to start?{" "}
                 <span className="text-destructive">*</span>
               </Label>
@@ -250,7 +250,7 @@ const ConsultationPopup = ({ isOpen, onClose }: ConsultationPopupProps) => {
                 }
                 required
               >
-                <SelectTrigger className="bg-background/50 border-primary/20">
+                <SelectTrigger id="consult-start" className="bg-background/50 border-primary/20">
                   <SelectValue placeholder="Select timeline" />
                 </SelectTrigger>
                 <SelectContent>
@@ -263,7 +263,7 @@ const ConsultationPopup = ({ isOpen, onClose }: ConsultationPopupProps) => {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label className="text-sm font-medium">
+              <Label htmlFor="consult-mode" className="text-sm font-medium">
                 Preferred Mode of Counselling{" "}
                 <span className="text-destructive">*</span>
               </Label>
@@ -274,7 +274,7 @@ const ConsultationPopup = ({ isOpen, onClose }: ConsultationPopupProps) => {
                 }
                 required
               >
-                <SelectTrigger className="bg-background/50 border-primary/20">
+                <SelectTrigger id="consult-mode" className="bg-background/50 border-primary/20">
                   <SelectValue placeholder="Select mode" />
                 </SelectTrigger>
                 <SelectContent>
@@ -291,7 +291,7 @@ const ConsultationPopup = ({ isOpen, onClose }: ConsultationPopupProps) => {
           {/* Row 4: Study Level & Course */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
             <div className="space-y-2">
-              <Label className="text-sm font-medium">
+              <Label htmlFor="consult-level" className="text-sm font-medium">
                 Preferred Study Level{" "}
                 <span className="text-destructive">*</span>
               </Label>
@@ -302,7 +302,7 @@ const ConsultationPopup = ({ isOpen, onClose }: ConsultationPopupProps) => {
                 }
                 required
               >
-                <SelectTrigger className="bg-background/50 border-primary/20">
+                <SelectTrigger id="consult-level" className="bg-background/50 border-primary/20">
                   <SelectValue placeholder="Select study level" />
                 </SelectTrigger>
                 <SelectContent>
@@ -315,7 +315,7 @@ const ConsultationPopup = ({ isOpen, onClose }: ConsultationPopupProps) => {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label className="text-sm font-medium">
+              <Label htmlFor="consult-batch" className="text-sm font-medium">
                 Select Your Power Batches{" "}
                 <span className="text-destructive">*</span>
               </Label>
@@ -326,7 +326,7 @@ const ConsultationPopup = ({ isOpen, onClose }: ConsultationPopupProps) => {
                 }
                 required
               >
-                <SelectTrigger className="bg-background/50 border-primary/20">
+                <SelectTrigger id="consult-batch" className="bg-background/50 border-primary/20">
                   <SelectValue placeholder="Select course" />
                 </SelectTrigger>
                 <SelectContent>
@@ -342,7 +342,7 @@ const ConsultationPopup = ({ isOpen, onClose }: ConsultationPopupProps) => {
 
           {/* Row 5: Funding */}
           <div className="space-y-2">
-            <Label className="text-sm font-medium">
+            <Label htmlFor="consult-funding" className="text-sm font-medium">
               How would you fund your education?{" "}
               <span className="text-destructive">*</span>
             </Label>
@@ -353,7 +353,7 @@ const ConsultationPopup = ({ isOpen, onClose }: ConsultationPopupProps) => {
               }
               required
             >
-              <SelectTrigger className="bg-background/50 border-primary/20">
+              <SelectTrigger id="consult-funding" className="bg-background/50 border-primary/20">
                 <SelectValue placeholder="Select funding option" />
               </SelectTrigger>
               <SelectContent>
@@ -369,7 +369,7 @@ const ConsultationPopup = ({ isOpen, onClose }: ConsultationPopupProps) => {
           {/* Terms Checkbox */}
           <div className="flex items-start space-x-3 p-3 sm:p-4 bg-primary/5 rounded-lg border border-primary/10">
             <Checkbox
-              id="terms"
+              id="consult-terms"
               checked={formData.agreeTerms}
               onCheckedChange={(checked) =>
                 setFormData({ ...formData, agreeTerms: checked as boolean })
@@ -378,7 +378,7 @@ const ConsultationPopup = ({ isOpen, onClose }: ConsultationPopupProps) => {
             />
 
             <Label
-              htmlFor="terms"
+              htmlFor="consult-terms"
               className="text-sm text-muted-foreground leading-relaxed cursor-pointer"
             >
               I agree to the{" "}

@@ -97,6 +97,7 @@ const ScholarshipsPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
+      <main id="main-content">
 
       {/* Hero Section with Image */}
       <section className="relative pt-24 pb-20 overflow-hidden">
@@ -192,7 +193,7 @@ const ScholarshipsPage = () => {
                       <Coins className="text-white" size={28} />
                     </div>
                     <div>
-                      <h4 className="font-heading font-bold text-lg">Financial Freedom</h4>
+                      <h3 className="font-heading font-bold text-lg">Financial Freedom</h3>
                       <p className="text-muted-foreground text-sm">Unlock your potential</p>
                     </div>
                   </div>
@@ -409,6 +410,7 @@ const ScholarshipsPage = () => {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

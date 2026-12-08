@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
     {
@@ -39,15 +40,15 @@
   "rewrites": [
     {
       "source": "/(about|power-batches|services|university-selection|visa-assistance|scholarships|pre-departure|blog-live|career-counseling|terms-and-conditions|channel-partner|ielts)",
-      "destination": "/index.html"
+      "destination": "/app-shell.html"
     },
     {
       "source": "/country/(uk|usa|australia|switzerland|germany|europe)",
-      "destination": "/index.html"
+      "destination": "/app-shell.html"
     },
     {
       "source": "/blog/:slug",
-      "destination": "/index.html"
+      "destination": "/app-shell.html"
     }
   ]
 }

@@ -37,47 +37,51 @@ const PageFallback = () => (
   </div>
 );
 
-const App = () => (
+/**
+ * Everything inside the router. Rendered inside BrowserRouter in the browser
+ * (App, below) and inside StaticRouter at build time (src/entry-server.tsx),
+ * which pre-renders each page to HTML for search engines and AI crawlers.
+ */
+export const AppContent = () => (
   <TooltipProvider>
     <Toaster />
-    <BrowserRouter>
-      <ScrollToTop />
-      <RouteSeo />
-      <Suspense fallback={<PageFallback />}>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/about" element={<AboutUs />} />
-          <Route path="/power-batches" element={<PowerBatches />} />
-          <Route path="/services" element={<ServicesPage />} />
-          {/* Services pages */}
-          <Route
-            path="/university-selection"
-            element={<UniversitySelectionPage />}
-          />
-          <Route path="/visa-assistance" element={<VisaAssistancePage />} />
-          <Route path="/scholarships" element={<ScholarshipsPage />} />
-          <Route path="/pre-departure" element={<PreDeparturePage />} />
-          <Route path="/blog-live" element={<BlogLive />} />
-          <Route
-            path="/career-counseling"
-            element={<AcademicCounselingPage />}
-          />
-          <Route
-            path="/terms-and-conditions"
-            element={<TermsAndConditions />}
-          />
-          <Route path="/blog/:slug" element={<BlogPost />} />
-          <Route path="/channel-partner" element={<ChannelPartnerPage />} />
-          {/* Country pages */}
-          <Route path="/country/:countrySlug" element={<CountryPage />} />
-          <Route path="/ielts" element={<IELTSPage />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE.
-                Also add new routes to vercel.json rewrites and public/sitemap.xml. */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </Suspense>
-    </BrowserRouter>
+    <ScrollToTop />
+    <RouteSeo />
+    <Suspense fallback={<PageFallback />}>
+      <Routes>
+        <Route path="/" element={<Index />} />
+        <Route path="/about" element={<AboutUs />} />
+        <Route path="/power-batches" element={<PowerBatches />} />
+        <Route path="/services" element={<ServicesPage />} />
+        {/* Services pages */}
+        <Route
+          path="/university-selection"
+          element={<UniversitySelectionPage />}
+        />
+        <Route path="/visa-assistance" element={<VisaAssistancePage />} />
+        <Route path="/scholarships" element={<ScholarshipsPage />} />
+        <Route path="/pre-departure" element={<PreDeparturePage />} />
+        <Route path="/blog-live" element={<BlogLive />} />
+        <Route path="/career-counseling" element={<AcademicCounselingPage />} />
+        <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+        <Route path="/blog/:slug" element={<BlogPost />} />
+        <Route path="/channel-partner" element={<ChannelPartnerPage />} />
+        {/* Country pages */}
+        <Route path="/country/:countrySlug" element={<CountryPage />} />
+        <Route path="/ielts" element={<IELTSPage />} />
+        {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE.
+            Also add them to public/sitemap.xml (which also drives
+            pre-rendering) and to the rewrites in vercel.json. */}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </Suspense>
   </TooltipProvider>
+);
+
+const App = () => (
+  <BrowserRouter>
+    <AppContent />
+  </BrowserRouter>
 );
 
 export default App;

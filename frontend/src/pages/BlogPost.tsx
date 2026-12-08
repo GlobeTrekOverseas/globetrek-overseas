@@ -327,6 +327,7 @@ export default function BlogPost() {
       />
 
       <Navbar />
+      <main id="main-content">
 
       {/* HERO */}
       <section
@@ -645,6 +646,7 @@ export default function BlogPost() {
         💬
       </a>
 
+      </main>
       <Footer />
     </div>
   );

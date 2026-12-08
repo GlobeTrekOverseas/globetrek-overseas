@@ -189,6 +189,7 @@ const TermsAndConditions = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
+      <main id="main-content">
 
       <section className="section-padding">
         <div className="container-custom max-w-4xl">
@@ -221,6 +222,7 @@ const TermsAndConditions = () => {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

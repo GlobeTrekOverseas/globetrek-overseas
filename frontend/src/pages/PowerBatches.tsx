@@ -146,6 +146,7 @@ const PowerBatches = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
+      <main id="main-content">
       
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 overflow-hidden">
@@ -278,7 +279,7 @@ const PowerBatches = () => {
                         {/* Bottom info */}
                         <div className="absolute bottom-0 left-0 right-0 p-6">
                           <div className="flex items-center gap-3 mb-2">
-                            <h3 className="text-3xl font-heading font-bold text-foreground">{batch.name}</h3>
+                            <h2 className="text-3xl font-heading font-bold text-foreground">{batch.name}</h2>
                             <span className="flex items-center gap-1 bg-accent/20 text-accent px-3 py-1 rounded-full text-sm font-medium">
                               <Star className="w-3 h-3 fill-current" />
                               {batch.rating}
@@ -335,10 +336,10 @@ const PowerBatches = () => {
                     
                     {/* Features */}
                     <div className="bg-gradient-to-br from-muted/50 to-muted/30 rounded-2xl p-6 border border-border/30">
-                      <h4 className="font-semibold text-foreground flex items-center gap-2 mb-4">
+                      <h3 className="font-semibold text-foreground flex items-center gap-2 mb-4">
                         <CheckCircle2 className="w-5 h-5 text-accent" />
                         What You'll Get
-                      </h4>
+                      </h3>
                       <ul className="grid sm:grid-cols-2 gap-3">
                         {batch.features.map((feature, i) => (
                           <motion.li
@@ -358,10 +359,10 @@ const PowerBatches = () => {
                     
                     {/* Exam Modules */}
                     <div className="bg-card rounded-2xl p-6 border border-border/30">
-                      <h4 className="font-semibold text-foreground flex items-center gap-2 mb-4">
+                      <h3 className="font-semibold text-foreground flex items-center gap-2 mb-4">
                         <BookOpen className="w-5 h-5 text-primary" />
                         Exam Modules
-                      </h4>
+                      </h3>
                       <div className="grid sm:grid-cols-2 gap-3">
                         {batch.modules.map((module, i) => (
                           <div 
@@ -528,6 +529,7 @@ const PowerBatches = () => {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

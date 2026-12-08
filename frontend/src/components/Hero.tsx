@@ -141,9 +141,9 @@ const Hero = () => {
           {/* Hero Image */}
           <motion.div
             className="relative order-1 lg:order-2"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            // No entrance fade: this holds the main (LCP) image, which should be
+            // visible as soon as the pre-rendered HTML paints, before JavaScript runs.
+            initial={false}
           >
             <div className="relative">
               {/* Main Image Container */}

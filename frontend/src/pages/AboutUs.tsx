@@ -169,6 +169,7 @@ const AboutUs = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
+      <main id="main-content">
       {/* Hero Section */}
       <section className="relative min-h-[70vh] flex items-center overflow-hidden">
         {/* Background Image */}
@@ -259,7 +260,7 @@ const AboutUs = () => {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
               >
-                <div className="text-3xl sm:text-4xl font-bold text-accent mb-1">
+                <div className="text-3xl sm:text-4xl font-bold text-[hsl(145_55%_50%)] mb-1">
                   {stat.value}
                 </div>
                 <div className="text-sm text-primary-foreground/80">
@@ -930,6 +931,7 @@ const AboutUs = () => {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

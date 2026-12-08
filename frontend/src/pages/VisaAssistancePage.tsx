@@ -86,6 +86,7 @@ const VisaAssistancePage = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
+      <main id="main-content">
 
       {/* Hero Section with Image */}
       <section className="relative pt-24 pb-20 overflow-hidden">
@@ -317,6 +318,7 @@ const VisaAssistancePage = () => {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

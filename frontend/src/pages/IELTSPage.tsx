@@ -233,6 +233,7 @@ const IELTSPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
+      <main id="main-content">
 
       {/* Hero Section */}
       <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
@@ -732,6 +733,7 @@ const IELTSPage = () => {
         open={openEnroll}
         onClose={() => setOpenEnroll(false)}
       />
+      </main>
       <Footer />
     </div>
   );

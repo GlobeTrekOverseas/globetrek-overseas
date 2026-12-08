@@ -639,3 +639,46 @@ export const getCountryBySlug = (slug: string): CountryData | undefined => {
 export const getAllCountrySlugs = (): string[] => {
   return Object.keys(countriesData);
 };
+
+export interface CountryFaq {
+  question: string;
+  answer: string;
+}
+
+const SHORT_NAME: Record<string, string> = { uk: "the UK", usa: "the USA" };
+
+/**
+ * Common questions about studying in a country, answered only from the facts
+ * above. Shown as the FAQ section on each country page and published as
+ * FAQPage structured data, so search and AI answer engines can quote them.
+ */
+export const getCountryFaqs = (country: CountryData): CountryFaq[] => {
+  const where = SHORT_NAME[country.slug] || country.name;
+  const unis = country.topUniversities.map((u) => u.name);
+  return [
+    {
+      question: `How much does it cost to study in ${where}?`,
+      answer: `Average tuition for international students in ${where} is ${country.facts.avgTuition}. Living costs are additional and depend on the city.`,
+    },
+    {
+      question: `Can international students work in ${where} after graduating?`,
+      answer: `Post-study work option: ${country.facts.postStudyWork}. During studies, work rights are: ${country.visaInfo.workRights}.`,
+    },
+    {
+      question: `What are the admission requirements to study in ${where}?`,
+      answer: `Typical requirements are: ${country.requirements.join("; ")}.`,
+    },
+    {
+      question: `Which student visa do I need for ${where}, and how long does it take?`,
+      answer: `The visa for international students is the ${country.visaInfo.type}. Processing usually takes ${country.visaInfo.processingTime}, and the visa is valid for: ${country.visaInfo.duration}.`,
+    },
+    {
+      question: `What are the top universities in ${where}?`,
+      answer: `Leading universities include ${unis.slice(0, -1).join(", ")} and ${unis[unis.length - 1]}. ${where.charAt(0).toUpperCase() + where.slice(1)} has ${country.facts.universities} universities in total.`,
+    },
+    {
+      question: `What are the most popular courses in ${where}?`,
+      answer: `Popular courses for international students include ${country.popularCourses.join(", ")}.`,
+    },
+  ];
+};

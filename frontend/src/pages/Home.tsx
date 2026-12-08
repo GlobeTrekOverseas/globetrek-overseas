@@ -49,6 +49,7 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar onOpenConsultation={() => setIsConsultationOpen(true)} />
+      <main id="main-content">
       <Hero />
       <About />
       <Services />
@@ -56,6 +57,7 @@ const Index = () => {
       <Countries />
       <Testimonials />
       <Contact />
+      </main>
       <Footer />
       
       <ConsultationPopup 

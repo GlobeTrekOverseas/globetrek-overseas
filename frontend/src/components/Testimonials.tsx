@@ -193,9 +193,9 @@ const Testimonials = () => {
                     {testimonial.image}
                   </motion.div>
                   <div className="flex-1">
-                    <h4 className="font-heading font-bold text-lg">
+                    <h3 className="font-heading font-bold text-lg">
                       {testimonial.name}
-                    </h4>
+                    </h3>
                     <p className="text-sm text-muted-foreground">
                       {testimonial.role}
                     </p>

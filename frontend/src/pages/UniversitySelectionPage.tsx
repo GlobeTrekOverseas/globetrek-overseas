@@ -154,6 +154,7 @@ const UniversitySelectionPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
+      <main id="main-content">
 
       {/* Hero Section with Image */}
       <section className="relative pt-24 pb-20 overflow-hidden">
@@ -253,7 +254,7 @@ const UniversitySelectionPage = () => {
                       <Building2 className="text-white" size={28} />
                     </div>
                     <div>
-                      <h4 className="font-heading font-bold text-lg">Expert Guidance</h4>
+                      <h3 className="font-heading font-bold text-lg">Expert Guidance</h3>
                       <p className="text-muted-foreground text-sm">Personalized university matching</p>
                     </div>
                   </div>
@@ -482,6 +483,7 @@ const UniversitySelectionPage = () => {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

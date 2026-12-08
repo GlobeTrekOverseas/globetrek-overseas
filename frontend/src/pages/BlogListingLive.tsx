@@ -43,6 +43,7 @@ export default function BlogPage() {
   return (
     <div className="min-h-screen bg-[#f5f7fa]">
       <Navbar />
+      <main id="main-content">
 
       {/* ================= HERO ================= */}
       <section className="relative h-[60vh] w-full overflow-hidden">
@@ -71,7 +72,7 @@ export default function BlogPage() {
               placeholder="Search visa guides, scholarships..."
               className="bg-transparent border-none text-white placeholder:text-white/60 focus-visible:ring-0 px-6"
             />
-            <Button className="bg-[#337347] hover:bg-[#295e39] text-white px-8">
+            <Button className="bg-[#337347] hover:bg-[#295e39] text-white px-8" aria-label="Search articles">
               <Search className="w-4 h-4" />
             </Button>
           </div>
@@ -151,9 +152,9 @@ export default function BlogPage() {
                 </p>
 
                 <Link to={`/blog/${featured.slug}`}>
-                  <button className="mt-4 px-8 py-3 rounded-full bg-[#0f2f4f] text-white font-semibold shadow hover:scale-105 transition">
+                  <span className="inline-block mt-4 px-8 py-3 rounded-full bg-[#0f2f4f] text-white font-semibold shadow hover:scale-105 transition">
                     Read Full Guide →
-                  </button>
+                  </span>
                 </Link>
               </div>
             </div>
@@ -193,6 +194,7 @@ export default function BlogPage() {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

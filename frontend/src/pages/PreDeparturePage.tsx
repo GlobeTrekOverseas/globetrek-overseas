@@ -107,6 +107,7 @@ const PreDeparturePage = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
+      <main id="main-content">
 
       {/* Hero Section */}
       <section className="relative min-h-[70vh] flex items-center overflow-hidden">
@@ -407,6 +408,7 @@ const PreDeparturePage = () => {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

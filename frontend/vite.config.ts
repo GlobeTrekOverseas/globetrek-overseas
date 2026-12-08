@@ -11,7 +11,8 @@ import { componentTagger } from "lovable-tagger";
  */
 const spa404 = (): Plugin => ({
   name: "spa-404",
-  apply: "build",
+  // Only for the browser build; the server build (dist-ssr) must not touch dist/.
+  apply: (_config, env) => env.command === "build" && !env.isSsrBuild,
   closeBundle() {
     const out = path.resolve(__dirname, "dist");
     const index = path.join(out, "index.html");
@@ -21,7 +22,7 @@ const spa404 = (): Plugin => ({
 });
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ mode, isSsrBuild }) => ({
   server: {
     host: "::",
     port: 8080,
@@ -36,15 +37,18 @@ export default defineConfig(({ mode }) => ({
       "@": path.resolve(__dirname, "./src"),
     },
   },
-  build: {
-    rollupOptions: {
-      output: {
-        // Long-lived vendor chunks: they change rarely, so browsers keep them cached across deploys.
-        manualChunks: {
-          react: ["react", "react-dom", "react-router-dom"],
-          motion: ["framer-motion"],
+  // The server build (pre-rendering, see scripts/prerender.mjs) uses Vite's defaults.
+  build: isSsrBuild
+    ? {}
+    : {
+        rollupOptions: {
+          output: {
+            // Long-lived vendor chunks: they change rarely, so browsers keep them cached across deploys.
+            manualChunks: {
+              react: ["react", "react-dom", "react-router-dom"],
+              motion: ["framer-motion"],
+            },
+          },
         },
       },
-    },
-  },
 }));

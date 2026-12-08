@@ -12,11 +12,12 @@ import {
   FileText,
   Clock,
   BookOpen,
+  HelpCircle,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { getCountryBySlug } from "@/data/countriesData";
+import { getCountryBySlug, getCountryFaqs } from "@/data/countriesData";
 
 const CountryPage = () => {
   const { countrySlug } = useParams<{ countrySlug: string }>();
@@ -29,6 +30,7 @@ const CountryPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
+      <main id="main-content">
 
       {/* Hero Section */}
       <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
@@ -383,6 +385,43 @@ const CountryPage = () => {
         </div>
       </section>
 
+      {/* FAQ: plain question-and-answer text that search and AI answer engines can quote.
+          Mirrors the FAQPage structured data in src/lib/structuredData.ts. */}
+      <section className="section-padding bg-background" aria-labelledby="country-faq">
+        <div className="container-custom max-w-4xl">
+          <div className="text-center mb-10">
+            <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/10 text-primary font-semibold text-sm mb-6 border border-primary/20">
+              <HelpCircle size={16} />
+              FAQs
+            </span>
+            <h2
+              id="country-faq"
+              className="text-3xl sm:text-4xl font-heading font-bold"
+            >
+              Studying in{" "}
+              <span className="text-primary italic">{country.name}</span>:
+              Common Questions
+            </h2>
+          </div>
+
+          <div className="space-y-4">
+            {getCountryFaqs(country).map((faq) => (
+              <div
+                key={faq.question}
+                className="bg-secondary/30 rounded-2xl p-6 border border-border/50"
+              >
+                <h3 className="text-lg font-semibold text-foreground mb-2">
+                  {faq.question}
+                </h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="section-padding bg-primary">
         <div className="container-custom">
@@ -427,6 +466,7 @@ const CountryPage = () => {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );
