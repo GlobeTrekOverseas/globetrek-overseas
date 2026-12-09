@@ -11,6 +11,7 @@ import {
   CalendarCheck,
 } from "lucide-react";
 import logo from "@/assets/logo.webp";
+import logo300 from "@/assets/logo-300.webp";
 
 // Create motion-enabled Link component
 const MotionLink = motion(Link);
@@ -139,6 +140,9 @@ const Navbar = ({ onOpenConsultation }: NavbarProps) => {
             >
               <motion.img
                 src={logo}
+                // Shown ~162px wide: phones get the 300px file, 3x screens the 420px one.
+                srcSet={`${logo300} 300w, ${logo} 420w`}
+                sizes="162px"
                 alt="GlobeTrek Overseas"
                 width={420}
                 height={146}

@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Instagram, Linkedin, ArrowUp } from "lucide-react";
 import logo from "@/assets/logo.webp";
+import logo300 from "@/assets/logo-300.webp";
 import { Link } from "react-router-dom";
 
 const footerLinks = {
@@ -59,6 +60,8 @@ const Footer = () => {
           <div className="lg:col-span-2">
             <motion.img loading="lazy" decoding="async"
               src={logo}
+              srcSet={`${logo300} 300w, ${logo} 420w`}
+              sizes="139px"
               alt="GlobeTrek Overseas"
               width={420}
               height={146}
