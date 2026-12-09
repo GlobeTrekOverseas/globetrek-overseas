@@ -60,11 +60,12 @@ const STATIC_META: Record<string, StaticMeta> = {
     description:
       "Intensive test-prep batches for IELTS, PTE, GMAT and GRE with expert trainers, flexible timings and mock tests.",
   },
-  "/blog-live": {
-    title: `Study Abroad Blog | ${SITE_NAME}`,
-    description:
-      "Guides, tips and the latest updates on studying abroad: admissions, visas, scholarships, IELTS and student life.",
-  },
+  // Blog switched off until it is rebuilt (see App.tsx).
+  // "/blog-live": {
+  //   title: `Study Abroad Blog | ${SITE_NAME}`,
+  //   description:
+  //     "Guides, tips and the latest updates on studying abroad: admissions, visas, scholarships, IELTS and student life.",
+  // },
   "/terms-and-conditions": {
     title: `Terms & Conditions | ${SITE_NAME}`,
     description: "Terms and conditions for using GlobeTrek Overseas services.",
@@ -102,7 +103,8 @@ export function resolveMeta(rawPath: string): PageMeta | null {
   }
 
   // Blog posts set their own meta once the article has loaded.
-  if (/^\/blog\/[^/]+$/.test(path)) return null;
+  // Blog switched off until it is rebuilt (see App.tsx), so /blog/* is a 404 for now.
+  // if (/^\/blog\/[^/]+$/.test(path)) return null;
 
   return { ...NOT_FOUND, path };
 }

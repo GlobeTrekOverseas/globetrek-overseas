@@ -1,3 +1,4 @@
+// NOT IN USE: the blog is switched off until it is rebuilt. Its route is commented out in App.tsx.
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

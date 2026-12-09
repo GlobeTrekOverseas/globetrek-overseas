@@ -1,3 +1,4 @@
+// NOT IN USE: the blog is switched off until it is rebuilt. Its route is commented out in App.tsx.
 import { useEffect, useState, useRef } from "react";
 import { useParams } from "react-router-dom";
 import Navbar from "@/components/Navbar";

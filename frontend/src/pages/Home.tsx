@@ -7,14 +7,23 @@ import Countries from "@/components/Countries";
 import Testimonials from "@/components/Testimonials";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import ConsultationPopup from "@/components/ConsultationPopup";
 import ChatbotWidget from "@/components/ChatbotWidget";
 import { useLocation } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
+
+// The popup (dialog, dropdowns, checkbox) is only needed once it opens, so its
+// code is downloaded then instead of with the page.
+const ConsultationPopup = lazy(() => import("@/components/ConsultationPopup"));
 
 const Index = () => {
   const location = useLocation();
   const [isConsultationOpen, setIsConsultationOpen] = useState(false);
+  // Mount the popup on first open and keep it mounted, so closing still animates.
+  const [popupLoaded, setPopupLoaded] = useState(false);
+  const openConsultation = () => {
+    setPopupLoaded(true);
+    setIsConsultationOpen(true);
+  };
 
   // Show the consultation popup once per visit, a few seconds after landing,
   // so visitors see the page first. Skip it when they arrived on a section
@@ -27,6 +36,7 @@ const Index = () => {
       /* storage unavailable: still show the popup */
     }
     const timer = setTimeout(() => {
+      setPopupLoaded(true);
       setIsConsultationOpen(true);
       try {
         sessionStorage.setItem("consultation_popup_seen", "1");
@@ -48,7 +58,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navbar onOpenConsultation={() => setIsConsultationOpen(true)} />
+      <Navbar onOpenConsultation={openConsultation} />
       <main id="main-content">
       <Hero />
       <About />
@@ -60,10 +70,14 @@ const Index = () => {
       </main>
       <Footer />
       
-      <ConsultationPopup 
-        isOpen={isConsultationOpen} 
-        onClose={() => setIsConsultationOpen(false)} 
-      />
+      {popupLoaded && (
+        <Suspense fallback={null}>
+          <ConsultationPopup
+            isOpen={isConsultationOpen}
+            onClose={() => setIsConsultationOpen(false)}
+          />
+        </Suspense>
+      )}
       
       <ChatbotWidget />
     </div>

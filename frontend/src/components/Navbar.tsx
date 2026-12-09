@@ -26,7 +26,8 @@ const navLinks = [
   { name: "Services", href: "/services", isHash: false },
   { name: "Power Batches", href: "/power-batches", isHash: false },
   { name: "Countries", href: "/#countries", isHash: true },
-  { name: "Blogs", href: "/blog-live" },
+  // Blog switched off until it is rebuilt (see App.tsx).
+  // { name: "Blogs", href: "/blog-live" },
   { name: "Contact", href: "/#contact", isHash: true },
 ];
 

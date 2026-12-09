@@ -39,15 +39,11 @@
   ],
   "rewrites": [
     {
-      "source": "/(about|power-batches|services|university-selection|visa-assistance|scholarships|pre-departure|blog-live|career-counseling|terms-and-conditions|channel-partner|ielts)",
+      "source": "/(about|power-batches|services|university-selection|visa-assistance|scholarships|pre-departure|career-counseling|terms-and-conditions|channel-partner|ielts)",
       "destination": "/app-shell.html"
     },
     {
       "source": "/country/(uk|usa|australia|switzerland|germany|europe)",
-      "destination": "/app-shell.html"
-    },
-    {
-      "source": "/blog/:slug",
       "destination": "/app-shell.html"
     }
   ]
