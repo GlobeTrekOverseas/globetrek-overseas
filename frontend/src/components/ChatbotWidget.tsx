@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { X, Send, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -120,7 +120,7 @@ const ChatbotWidget = () => {
     <>
       <AnimatePresence>
         {showPopup && !isOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
@@ -143,12 +143,12 @@ const ChatbotWidget = () => {
           rotate-45
         "
             />
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
       {/* Floating Button */}
-      <motion.button
+      <m.button
         onClick={toggleChat}
         aria-label={isOpen ? "Close chat assistant" : "Open chat assistant"}
         aria-expanded={isOpen}
@@ -165,12 +165,12 @@ const ChatbotWidget = () => {
         ) : (
           <img src={chatbotIcon} alt="Chat with us" width={40} height={40} className="w-10 h-10" />
         )}
-      </motion.button>
+      </m.button>
 
       {/* Chat Window */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
@@ -271,7 +271,7 @@ const ChatbotWidget = () => {
                 Powered by GlobeTrek AI
               </p>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

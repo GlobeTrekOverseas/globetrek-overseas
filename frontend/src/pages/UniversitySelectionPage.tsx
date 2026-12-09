@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import {
@@ -169,7 +169,7 @@ const UniversitySelectionPage = () => {
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-50" />
 
         <div className="container-custom relative z-10 pt-12">
-          <motion.div
+          <m.div
             className="text-center max-w-4xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -187,7 +187,7 @@ const UniversitySelectionPage = () => {
               Your pathway to the perfect university experience. We guide you in selecting 
               the ideal institution and navigating the application process seamlessly.
             </p>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -195,7 +195,7 @@ const UniversitySelectionPage = () => {
       <section className="section-padding bg-background">
         <div className="container-custom">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -230,9 +230,9 @@ const UniversitySelectionPage = () => {
                   <span className="font-medium text-sm">98% Success Rate</span>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -260,7 +260,7 @@ const UniversitySelectionPage = () => {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
@@ -268,7 +268,7 @@ const UniversitySelectionPage = () => {
       {/* Selection Criteria Section */}
       <section className="section-padding bg-gradient-to-br from-primary/5 via-background to-accent/5">
         <div className="container-custom">
-          <motion.div
+          <m.div
             className="text-center max-w-3xl mx-auto mb-16"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -286,11 +286,11 @@ const UniversitySelectionPage = () => {
             <p className="text-lg text-muted-foreground">
               Key factors to consider when choosing your ideal university for a successful academic journey.
             </p>
-          </motion.div>
+          </m.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {selectionCriteria.map((criteria, index) => (
-              <motion.div
+              <m.div
                 key={criteria.title}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -313,7 +313,7 @@ const UniversitySelectionPage = () => {
                     {criteria.description}
                   </p>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -322,7 +322,7 @@ const UniversitySelectionPage = () => {
       {/* Our Services Section */}
       <section className="section-padding bg-background">
         <div className="container-custom">
-          <motion.div
+          <m.div
             className="text-center max-w-3xl mx-auto mb-16"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -340,11 +340,11 @@ const UniversitySelectionPage = () => {
             <p className="text-lg text-muted-foreground">
               Comprehensive support to guide you through every step of your university application journey.
             </p>
-          </motion.div>
+          </m.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {ourServices.map((service, index) => (
-              <motion.div
+              <m.div
                 key={service.title}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -376,7 +376,7 @@ const UniversitySelectionPage = () => {
                     ))}
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -385,7 +385,7 @@ const UniversitySelectionPage = () => {
       {/* Application Process Section */}
       <section className="section-padding bg-gradient-to-br from-primary/5 via-background to-accent/5">
         <div className="container-custom">
-          <motion.div
+          <m.div
             className="text-center max-w-3xl mx-auto mb-16"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -403,7 +403,7 @@ const UniversitySelectionPage = () => {
             <p className="text-lg text-muted-foreground">
               A streamlined approach to help you secure admission at your dream university.
             </p>
-          </motion.div>
+          </m.div>
 
           <div className="relative">
             {/* Timeline Line */}
@@ -411,7 +411,7 @@ const UniversitySelectionPage = () => {
 
             <div className="space-y-12">
               {applicationProcess.map((process, index) => (
-                <motion.div
+                <m.div
                   key={process.step}
                   initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
                   whileInView={{ opacity: 1, x: 0 }}
@@ -437,7 +437,7 @@ const UniversitySelectionPage = () => {
                   </div>
 
                   <div className="flex-1 hidden lg:block" />
-                </motion.div>
+                </m.div>
               ))}
             </div>
           </div>
@@ -450,7 +450,7 @@ const UniversitySelectionPage = () => {
         <div className="absolute top-0 right-0 w-[400px] h-[400px] rounded-full bg-accent/20 blur-[120px]" />
 
         <div className="container-custom relative z-10">
-          <motion.div
+          <m.div
             className="text-center max-w-3xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -479,7 +479,7 @@ const UniversitySelectionPage = () => {
                 Explore All Services
               </a>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 

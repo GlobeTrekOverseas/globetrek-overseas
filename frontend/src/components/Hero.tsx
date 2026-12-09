@@ -1,10 +1,10 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Sparkles, Star, CheckCircle } from "lucide-react";
 import heroStudents from "@/assets/hero-students.webp";
 import heroStudentsAvif from "@/assets/hero-students.avif";
 
-const MotionLink = motion(Link);
+const MotionLink = m.create(Link);
 
 const Hero = () => {
   return (
@@ -15,12 +15,12 @@ const Hero = () => {
       {/* Decorative Background Elements */}
       <div className="absolute inset-0 overflow-hidden">
         {/* Elegant Gradient Orbs */}
-        <motion.div
+        <m.div
           className="absolute -top-40 -right-40 w-[700px] h-[700px] rounded-full bg-accent/8 blur-[100px]"
           animate={{ scale: [1, 1.1, 1], opacity: [0.5, 0.8, 0.5] }}
           transition={{ duration: 8, repeat: Infinity }}
         />
-        <motion.div
+        <m.div
           className="absolute -bottom-40 -left-40 w-[600px] h-[600px] rounded-full bg-primary/8 blur-[100px]"
           animate={{ scale: [1.1, 1, 1.1], opacity: [0.6, 0.4, 0.6] }}
           transition={{ duration: 10, repeat: Infinity }}
@@ -32,27 +32,27 @@ const Hero = () => {
         <div className="absolute bottom-40 right-20 w-24 h-24 border border-accent/10 rounded-full" />
 
         {/* Floating Stars */}
-        <motion.div
+        <m.div
           className="absolute top-40 right-[20%] hidden lg:block"
           animate={{ y: [0, -10, 0], rotate: [0, 10, 0] }}
           transition={{ duration: 4, repeat: Infinity }}
         >
           <Sparkles className="w-6 h-6 text-accent/40" />
-        </motion.div>
-        <motion.div
+        </m.div>
+        <m.div
           className="absolute bottom-60 left-[15%] hidden lg:block"
           animate={{ y: [0, 10, 0], rotate: [0, -10, 0] }}
           transition={{ duration: 5, repeat: Infinity, delay: 1 }}
         >
           <Star className="w-5 h-5 text-primary/30 fill-primary/30" />
-        </motion.div>
+        </m.div>
       </div>
 
       <div className="container-custom relative z-10 py-20 lg:py-0">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Content */}
           <div className="text-center lg:text-left order-2 lg:order-1">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
@@ -61,9 +61,9 @@ const Hero = () => {
                 <Sparkles size={16} />
                 Trusted by 500+ Students Worldwide
               </span>
-            </motion.div>
+            </m.div>
 
-            <motion.h1
+            <m.h1
               className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-heading font-bold leading-[1.1] mb-8"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -73,9 +73,9 @@ const Hero = () => {
               <span className="text-accent italic">Global Education</span>{" "}
               <br className="hidden sm:block" />
               Starts Here
-            </motion.h1>
+            </m.h1>
 
-            <motion.p
+            <m.p
               className="text-lg sm:text-xl text-muted-foreground mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -84,10 +84,10 @@ const Hero = () => {
               Expert guidance for studying abroad. We simplify visa processes,
               university admissions, and help you achieve your dreams of
               international education.
-            </motion.p>
+            </m.p>
 
             {/* Trust Indicators */}
-            <motion.div
+            <m.div
               className="flex flex-wrap gap-4 justify-center lg:justify-start mb-10"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -104,9 +104,9 @@ const Hero = () => {
                   </span>
                 ),
               )}
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -136,11 +136,11 @@ const Hero = () => {
               >
                 Explore Services
               </MotionLink>
-            </motion.div>
+            </m.div>
           </div>
 
           {/* Hero Image */}
-          <motion.div
+          <m.div
             className="relative order-1 lg:order-2"
             // No entrance fade: this holds the main (LCP) image, which should be
             // visible as soon as the pre-rendered HTML paints, before JavaScript runs.
@@ -149,7 +149,7 @@ const Hero = () => {
             <div className="relative">
               {/* Main Image Container */}
               <div className="relative rounded-3xl overflow-hidden shadow-elegant-lg">
-                <motion.div className="absolute inset-0 bg-gradient-to-t from-primary/30 via-transparent to-transparent z-10" />
+                <m.div className="absolute inset-0 bg-gradient-to-t from-primary/30 via-transparent to-transparent z-10" />
                 {/* AVIF (~77 KB) for browsers that support it, WebP (~136 KB) otherwise. */}
                 <picture>
                   <source type="image/avif" srcSet={heroStudentsAvif} />
@@ -167,7 +167,7 @@ const Hero = () => {
               </div>
 
               {/* Floating Card - Top Left */}
-              <motion.div
+              <m.div
                 className="absolute -top-4 -left-4 lg:-left-8 bg-background p-4 rounded-2xl shadow-elegant border border-border z-20"
                 animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 4, repeat: Infinity }}
@@ -186,10 +186,10 @@ const Hero = () => {
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
 
               {/* Floating Card - Bottom Right */}
-              <motion.div
+              <m.div
                 className="absolute -bottom-4 -right-4 lg:-right-8 bg-background p-4 rounded-2xl shadow-elegant border border-border z-20"
                 animate={{ y: [0, 8, 0] }}
                 transition={{ duration: 4, repeat: Infinity, delay: 1.5 }}
@@ -208,13 +208,13 @@ const Hero = () => {
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
 
               {/* Decorative Elements */}
               <div className="absolute -z-10 -bottom-8 -right-8 w-full h-full rounded-3xl bg-accent/10" />
               <div className="absolute -z-20 -bottom-16 -right-16 w-full h-full rounded-3xl border-2 border-dashed border-primary/10" />
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

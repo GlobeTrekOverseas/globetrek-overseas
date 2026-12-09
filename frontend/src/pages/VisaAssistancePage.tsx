@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import {
@@ -107,7 +107,7 @@ const VisaAssistancePage = () => {
 
         <div className="container-custom relative z-10 pt-16">
           <div className="grid lg:grid-cols-2 gap-12 items-center min-h-[500px]">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
@@ -153,10 +153,10 @@ const VisaAssistancePage = () => {
                 </div>
                 
               </div>
-            </motion.div>
+            </m.div>
 
             {/* Right side - decorative card */}
-            <motion.div
+            <m.div
               className="hidden lg:flex justify-end"
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
@@ -184,7 +184,7 @@ const VisaAssistancePage = () => {
                   </ul>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
@@ -192,7 +192,7 @@ const VisaAssistancePage = () => {
       {/* Our Visa Services */}
       <section className="section-padding bg-muted/30">
         <div className="container-custom">
-          <motion.div
+          <m.div
             className="text-center max-w-3xl mx-auto mb-16"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -209,11 +209,11 @@ const VisaAssistancePage = () => {
             <p className="text-lg text-muted-foreground">
               Comprehensive visa assistance tailored to your specific needs and destination country
             </p>
-          </motion.div>
+          </m.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {visaServices.map((service, index) => (
-              <motion.div
+              <m.div
                 key={service.title}
                 className="group relative"
                 initial={{ opacity: 0, y: 30 }}
@@ -229,7 +229,7 @@ const VisaAssistancePage = () => {
                   <h3 className="text-xl font-heading font-bold mb-4">{service.title}</h3>
                   <p className="text-muted-foreground leading-relaxed">{service.description}</p>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -238,7 +238,7 @@ const VisaAssistancePage = () => {
       {/* Process Timeline */}
       <section className="section-padding">
         <div className="container-custom">
-          <motion.div
+          <m.div
             className="text-center max-w-3xl mx-auto mb-16"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -255,11 +255,11 @@ const VisaAssistancePage = () => {
             <p className="text-lg text-muted-foreground">
               A streamlined process designed to maximize your chances of visa approval
             </p>
-          </motion.div>
+          </m.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {processSteps.map((step, index) => (
-              <motion.div
+              <m.div
                 key={step.step}
                 className="relative"
                 initial={{ opacity: 0, y: 30 }}
@@ -274,7 +274,7 @@ const VisaAssistancePage = () => {
                   <h3 className="text-xl font-heading font-bold mb-3">{step.title}</h3>
                   <p className="text-muted-foreground">{step.description}</p>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -285,7 +285,7 @@ const VisaAssistancePage = () => {
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-50" />
 
         <div className="container-custom relative z-10">
-          <motion.div
+          <m.div
             className="text-center max-w-3xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -314,7 +314,7 @@ const VisaAssistancePage = () => {
                 Call Us Now
               </a>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 

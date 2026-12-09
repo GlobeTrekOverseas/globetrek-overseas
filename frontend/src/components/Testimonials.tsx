@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Star, Quote, GraduationCap, MapPin, Trophy } from "lucide-react";
 
 const testimonials = [
@@ -62,12 +62,12 @@ const Testimonials = () => {
     >
       {/* Decorative Elements */}
       <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
-        <motion.div
+        <m.div
           className="absolute top-20 right-20 w-32 h-32 bg-accent/10 rounded-full blur-2xl"
           animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
           transition={{ duration: 4, repeat: Infinity }}
         />
-        <motion.div
+        <m.div
           className="absolute bottom-40 left-20 w-40 h-40 bg-primary/10 rounded-full blur-2xl"
           animate={{ scale: [1.2, 1, 1.2], opacity: [0.5, 0.3, 0.5] }}
           transition={{ duration: 5, repeat: Infinity }}
@@ -76,21 +76,21 @@ const Testimonials = () => {
 
       <div className="container-custom relative z-10">
         {/* Section Header */}
-        <motion.div
+        <m.div
           className="text-center max-w-3xl mx-auto mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <motion.span
+          <m.span
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-accent/20 to-primary/20 text-accent font-semibold text-sm mb-6"
             animate={{ scale: [1, 1.02, 1] }}
             transition={{ duration: 2, repeat: Infinity }}
           >
             <Trophy size={16} />
             Success Stories
-          </motion.span>
+          </m.span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold mb-6">
             Dreams Turned{" "}
             <span className="bg-gradient-to-r from-accent to-globe-green-light bg-clip-text text-transparent">
@@ -101,10 +101,10 @@ const Testimonials = () => {
             Join thousands of successful students who trusted GlobeTrek Overseas
             to guide them towards their international education dreams.
           </p>
-        </motion.div>
+        </m.div>
 
         {/* Stats Bar */}
-        <motion.div
+        <m.div
           className="flex flex-wrap justify-center gap-8 mb-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -112,7 +112,7 @@ const Testimonials = () => {
           transition={{ duration: 0.5 }}
         >
           {stats.map((stat, index) => (
-            <motion.div
+            <m.div
               key={stat.label}
               className="flex items-center gap-4 px-8 py-4 bg-card rounded-2xl shadow-elegant border border-border"
               initial={{ opacity: 0, scale: 0.8 }}
@@ -132,14 +132,14 @@ const Testimonials = () => {
                   {stat.label}
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           ))}
-        </motion.div>
+        </m.div>
 
         {/* Testimonials Grid */}
         <div className="grid md:grid-cols-2 gap-8">
           {testimonials.map((testimonial, index) => (
-            <motion.div
+            <m.div
               key={testimonial.name}
               className="group relative"
               initial={{ opacity: 0, y: 40 }}
@@ -154,17 +154,17 @@ const Testimonials = () => {
                 />
 
                 {/* Quote Icon */}
-                <motion.div
+                <m.div
                   className={`absolute top-6 right-6 w-14 h-14 rounded-2xl bg-gradient-to-br ${testimonial.gradient} flex items-center justify-center shadow-lg`}
                   whileHover={{ rotate: 12, scale: 1.1 }}
                 >
                   <Quote size={24} className="text-white" />
-                </motion.div>
+                </m.div>
 
                 {/* Rating */}
                 <div className="flex gap-1 mb-6">
                   {[...Array(testimonial.rating)].map((_, i) => (
-                    <motion.div
+                    <m.div
                       key={i}
                       initial={{ opacity: 0, scale: 0 }}
                       whileInView={{ opacity: 1, scale: 1 }}
@@ -175,7 +175,7 @@ const Testimonials = () => {
                         size={20}
                         className="fill-amber-400 text-amber-400"
                       />
-                    </motion.div>
+                    </m.div>
                   ))}
                 </div>
 
@@ -186,12 +186,12 @@ const Testimonials = () => {
 
                 {/* Author */}
                 <div className="flex items-center gap-4 pt-6 border-t border-border">
-                  <motion.div
+                  <m.div
                     className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${testimonial.gradient} flex items-center justify-center text-white font-bold text-lg shadow-lg`}
                     whileHover={{ scale: 1.1, rotate: 5 }}
                   >
                     {testimonial.image}
-                  </motion.div>
+                  </m.div>
                   <div className="flex-1">
                     <h3 className="font-heading font-bold text-lg">
                       {testimonial.name}
@@ -208,19 +208,19 @@ const Testimonials = () => {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
 
         {/* CTA */}
-        <motion.div
+        <m.div
           className="text-center mt-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.4 }}
         >
-          <motion.a
+          <m.a
             href="#contact"
             className="inline-flex items-center gap-3 btn-accent text-lg"
             whileHover={{ scale: 1.05 }}
@@ -228,8 +228,8 @@ const Testimonials = () => {
           >
             <Trophy size={20} />
             Start Your Success Story
-          </motion.a>
-        </motion.div>
+          </m.a>
+        </m.div>
       </div>
     </section>
   );

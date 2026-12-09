@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useState } from "react";
 import { X } from "lucide-react";
 import qrcode from "../assets/qrcode.jpeg";
@@ -71,7 +71,7 @@ export default function IELTSEnrollModal({ open, onClose }: Props) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur overflow-y-auto p-4">
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         className="bg-white rounded-2xl shadow-2xl w-full max-w-3xl p-8 relative"
@@ -262,7 +262,7 @@ export default function IELTSEnrollModal({ open, onClose }: Props) {
             </div>
           </form>
         )}
-      </motion.div>
+      </m.div>
     </div>
   );
 }

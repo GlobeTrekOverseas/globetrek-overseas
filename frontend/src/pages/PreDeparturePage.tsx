@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import {
@@ -123,7 +123,7 @@ const PreDeparturePage = () => {
 
         {/* Content */}
         <div className="container-custom relative z-10 py-32">
-          <motion.div
+          <m.div
             className="max-w-3xl"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -152,7 +152,7 @@ const PreDeparturePage = () => {
               </a>
               
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -160,7 +160,7 @@ const PreDeparturePage = () => {
       <section id="briefing" className="section-padding">
         <div className="container-custom">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -192,9 +192,9 @@ const PreDeparturePage = () => {
                   <p className="text-sm text-muted-foreground mt-1">Satisfaction Rate</p>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -208,7 +208,7 @@ const PreDeparturePage = () => {
                 alt="Pre-departure preparation"
                 className="relative rounded-3xl shadow-2xl w-full h-[450px] object-cover"
               />
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
@@ -216,7 +216,7 @@ const PreDeparturePage = () => {
       {/* What We Cover */}
       <section className="section-padding bg-muted/30">
         <div className="container-custom">
-          <motion.div
+          <m.div
             className="text-center max-w-3xl mx-auto mb-16"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -234,11 +234,11 @@ const PreDeparturePage = () => {
               Our pre-departure briefing covers everything you need to know for a
               successful transition abroad.
             </p>
-          </motion.div>
+          </m.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {briefingTopics.map((topic, index) => (
-              <motion.div
+              <m.div
                 key={topic.title}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -253,7 +253,7 @@ const PreDeparturePage = () => {
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   {topic.description}
                 </p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -263,7 +263,7 @@ const PreDeparturePage = () => {
       <section className="section-padding">
         <div className="container-custom">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -276,7 +276,7 @@ const PreDeparturePage = () => {
                 </h3>
                 <div className="space-y-4">
                   {additionalSupport.map((item, index) => (
-                    <motion.div
+                    <m.div
                       key={item}
                       initial={{ opacity: 0, x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
@@ -286,13 +286,13 @@ const PreDeparturePage = () => {
                     >
                       <CheckCircle2 className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
                       <span className="text-foreground">{item}</span>
-                    </motion.div>
+                    </m.div>
                   ))}
                 </div>
               </div>
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -315,7 +315,7 @@ const PreDeparturePage = () => {
                 Our goal is to make your transition as smooth as possible, so you
                 can focus on what matters most – your education and future success.
               </p>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
@@ -323,7 +323,7 @@ const PreDeparturePage = () => {
       {/* Process Steps */}
       <section className="section-padding bg-muted/30">
         <div className="container-custom">
-          <motion.div
+          <m.div
             className="text-center max-w-3xl mx-auto mb-16"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -340,11 +340,11 @@ const PreDeparturePage = () => {
             <p className="text-lg text-muted-foreground">
               A step-by-step approach to ensure you're fully prepared for your adventure abroad.
             </p>
-          </motion.div>
+          </m.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {processSteps.map((step, index) => (
-              <motion.div
+              <m.div
                 key={step.step}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -364,7 +364,7 @@ const PreDeparturePage = () => {
                 {index < processSteps.length - 1 && (
                   <div className="hidden lg:block absolute top-1/2 -right-3 w-6 h-0.5 bg-border" />
                 )}
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -375,7 +375,7 @@ const PreDeparturePage = () => {
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-50" />
 
         <div className="container-custom relative z-10">
-          <motion.div
+          <m.div
             className="text-center max-w-3xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -404,7 +404,7 @@ const PreDeparturePage = () => {
                 Call Us Now
               </a>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 

@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import {
@@ -112,7 +112,7 @@ const ScholarshipsPage = () => {
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-50" />
 
         <div className="container-custom relative z-10 pt-12">
-          <motion.div
+          <m.div
             className="text-center max-w-4xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -131,7 +131,7 @@ const ScholarshipsPage = () => {
               We guide students in identifying scholarships and financial aid programs that 
               align with their academic goals and financial needs.
             </p>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -139,7 +139,7 @@ const ScholarshipsPage = () => {
       <section className="section-padding bg-background">
         <div className="container-custom">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -169,9 +169,9 @@ const ScholarshipsPage = () => {
                   <span className="font-medium text-sm">98% Success Rate</span>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -199,7 +199,7 @@ const ScholarshipsPage = () => {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
@@ -208,7 +208,7 @@ const ScholarshipsPage = () => {
       {/* Scholarship Types Section */}
       <section className="section-padding bg-background">
         <div className="container-custom">
-          <motion.div
+          <m.div
             className="text-center max-w-3xl mx-auto mb-16"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -226,11 +226,11 @@ const ScholarshipsPage = () => {
             <p className="text-lg text-muted-foreground">
               We help you navigate various scholarship programs tailored to your unique profile.
             </p>
-          </motion.div>
+          </m.div>
 
           <div className="grid md:grid-cols-2 gap-8">
             {scholarshipTypes.map((type, index) => (
-              <motion.div
+              <m.div
                 key={type.title}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -263,7 +263,7 @@ const ScholarshipsPage = () => {
                     ))}
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -272,7 +272,7 @@ const ScholarshipsPage = () => {
       {/* Why Choose Us Section */}
       <section className="section-padding bg-gradient-to-br from-primary/5 via-background to-accent/5">
         <div className="container-custom">
-          <motion.div
+          <m.div
             className="text-center max-w-3xl mx-auto mb-16"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -287,11 +287,11 @@ const ScholarshipsPage = () => {
               Why{" "}
               <span className="text-accent italic">GlobeTrek?</span>
             </h2>
-          </motion.div>
+          </m.div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {whyChooseUs.map((reason, index) => (
-              <motion.div
+              <m.div
                 key={reason.title}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -304,7 +304,7 @@ const ScholarshipsPage = () => {
                 </div>
                 <h3 className="text-xl font-heading font-bold mb-3">{reason.title}</h3>
                 <p className="text-muted-foreground">{reason.description}</p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -313,7 +313,7 @@ const ScholarshipsPage = () => {
       {/* Application Process Section */}
       <section className="section-padding bg-background">
         <div className="container-custom">
-          <motion.div
+          <m.div
             className="text-center max-w-3xl mx-auto mb-16"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -331,7 +331,7 @@ const ScholarshipsPage = () => {
             <p className="text-lg text-muted-foreground">
               Our streamlined process helps you maximize your chances of securing scholarships.
             </p>
-          </motion.div>
+          </m.div>
 
           <div className="relative">
             {/* Timeline Line */}
@@ -339,7 +339,7 @@ const ScholarshipsPage = () => {
 
             <div className="space-y-12">
               {applicationProcess.map((process, index) => (
-                <motion.div
+                <m.div
                   key={process.step}
                   initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
                   whileInView={{ opacity: 1, x: 0 }}
@@ -364,7 +364,7 @@ const ScholarshipsPage = () => {
                   </div>
 
                   <div className="flex-1 hidden lg:block" />
-                </motion.div>
+                </m.div>
               ))}
             </div>
           </div>
@@ -376,7 +376,7 @@ const ScholarshipsPage = () => {
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-50" />
 
         <div className="container-custom relative z-10">
-          <motion.div
+          <m.div
             className="text-center max-w-3xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -406,7 +406,7 @@ const ScholarshipsPage = () => {
                 Call Us Now
               </a>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 

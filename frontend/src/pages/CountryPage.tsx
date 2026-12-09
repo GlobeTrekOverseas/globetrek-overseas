@@ -1,5 +1,5 @@
 import { useParams, Link, Navigate } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   GraduationCap,
   Users,
@@ -46,7 +46,7 @@ const CountryPage = () => {
 
         {/* Content */}
         <div className="container-custom relative z-10 pt-24 pb-16">
-          <motion.div
+          <m.div
             className="max-w-3xl"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -84,14 +84,14 @@ const CountryPage = () => {
             >
               <Link to="/#contact">Get Free Counseling</Link>
             </Button>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
       {/* Key Facts */}
       <section className="py-16 bg-secondary/30">
         <div className="container-custom">
-          <motion.div
+          <m.div
             className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -120,7 +120,7 @@ const CountryPage = () => {
                 value: country.facts.postStudyWork,
               },
             ].map((fact, index) => (
-              <motion.div
+              <m.div
                 key={fact.label}
                 className="bg-background rounded-2xl p-6 shadow-lg border border-border/50 text-center"
                 initial={{ opacity: 0, y: 20 }}
@@ -135,16 +135,16 @@ const CountryPage = () => {
                   {fact.value}
                 </p>
                 <p className="text-muted-foreground">{fact.label}</p>
-              </motion.div>
+              </m.div>
             ))}
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
       {/* Why Study Here */}
       <section className="section-padding bg-background">
         <div className="container-custom">
-          <motion.div
+          <m.div
             className="text-center max-w-3xl mx-auto mb-12"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -158,11 +158,11 @@ const CountryPage = () => {
               Benefits of Studying in{" "}
               <span className="text-primary italic">{country.name}</span>
             </h2>
-          </motion.div>
+          </m.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {country.whyStudy.map((reason, index) => (
-              <motion.div
+              <m.div
                 key={reason.title}
                 className="bg-secondary/30 rounded-2xl p-6 border border-border/50 hover:shadow-lg transition-all duration-300"
                 initial={{ opacity: 0, y: 20 }}
@@ -183,7 +183,7 @@ const CountryPage = () => {
                     </p>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -192,7 +192,7 @@ const CountryPage = () => {
       {/* Top Universities */}
       <section className="section-padding bg-primary/5">
         <div className="container-custom">
-          <motion.div
+          <m.div
             className="text-center max-w-3xl mx-auto mb-12"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -206,11 +206,11 @@ const CountryPage = () => {
               Leading Universities in{" "}
               <span className="text-primary italic">{country.name}</span>
             </h2>
-          </motion.div>
+          </m.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {country.topUniversities.map((uni, index) => (
-              <motion.div
+              <m.div
                 key={uni.name}
                 className="bg-background rounded-2xl p-6 shadow-lg border border-border/50 hover:shadow-xl transition-all duration-300 group"
                 initial={{ opacity: 0, y: 20 }}
@@ -235,7 +235,7 @@ const CountryPage = () => {
                 <span className="inline-block px-3 py-1 bg-accent/10 text-accent text-xs font-semibold rounded-full">
                   {uni.ranking}
                 </span>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -244,7 +244,7 @@ const CountryPage = () => {
       {/* Popular Courses */}
       <section className="section-padding bg-background">
         <div className="container-custom">
-          <motion.div
+          <m.div
             className="text-center max-w-3xl mx-auto mb-12"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -258,16 +258,16 @@ const CountryPage = () => {
               In-Demand Courses in{" "}
               <span className="text-primary italic">{country.name}</span>
             </h2>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             className="flex flex-wrap justify-center gap-4"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
             {country.popularCourses.map((course, index) => (
-              <motion.span
+              <m.span
                 key={course}
                 className="px-6 py-3 bg-secondary/50 rounded-full text-foreground font-medium border border-border/50 hover:bg-primary hover:text-primary-foreground transition-all duration-300 cursor-pointer"
                 initial={{ opacity: 0, scale: 0.9 }}
@@ -276,9 +276,9 @@ const CountryPage = () => {
                 transition={{ delay: index * 0.05 }}
               >
                 {course}
-              </motion.span>
+              </m.span>
             ))}
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -287,7 +287,7 @@ const CountryPage = () => {
         <div className="container-custom">
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Requirements */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -303,7 +303,7 @@ const CountryPage = () => {
 
               <div className="space-y-4">
                 {country.requirements.map((req, index) => (
-                  <motion.div
+                  <m.div
                     key={req}
                     className="flex items-start gap-3 bg-background rounded-xl p-4 border border-border/50"
                     initial={{ opacity: 0, x: -20 }}
@@ -313,13 +313,13 @@ const CountryPage = () => {
                   >
                     <CheckCircle className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
                     <span className="text-foreground">{req}</span>
-                  </motion.div>
+                  </m.div>
                 ))}
               </div>
-            </motion.div>
+            </m.div>
 
             {/* Visa Info */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -357,7 +357,7 @@ const CountryPage = () => {
                       icon: Briefcase,
                     },
                   ].map((item, index) => (
-                    <motion.div
+                    <m.div
                       key={item.label}
                       className="flex items-center gap-4 pb-4 border-b border-border/50 last:border-0 last:pb-0"
                       initial={{ opacity: 0, y: 10 }}
@@ -376,11 +376,11 @@ const CountryPage = () => {
                           {item.value}
                         </p>
                       </div>
-                    </motion.div>
+                    </m.div>
                   ))}
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
@@ -425,7 +425,7 @@ const CountryPage = () => {
       {/* CTA Section */}
       <section className="section-padding bg-primary">
         <div className="container-custom">
-          <motion.div
+          <m.div
             className="text-center max-w-3xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -462,7 +462,7 @@ const CountryPage = () => {
                 <Link to="/services">Explore Our Services</Link>
               </Button>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 

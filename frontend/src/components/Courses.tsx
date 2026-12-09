@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
   Clock,
@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
-const MotionLink = motion(Link);
+const MotionLink = m.create(Link);
 
 const courses = [
   {
@@ -103,21 +103,21 @@ const Courses = () => {
 
       <div className="container-custom relative z-10">
         {/* Section Header */}
-        <motion.div
+        <m.div
           className="text-center max-w-3xl mx-auto mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <motion.span
+          <m.span
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-accent/20 to-primary/20 text-accent font-semibold text-sm mb-6"
             animate={{ scale: [1, 1.02, 1] }}
             transition={{ duration: 2, repeat: Infinity }}
           >
             <Sparkles size={16} />
             Test Preparation Courses
-          </motion.span>
+          </m.span>
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold mb-6">
             Ace Your{" "}
@@ -130,12 +130,12 @@ const Courses = () => {
             Expert-led coaching for all major English proficiency and aptitude
             tests.
           </p>
-        </motion.div>
+        </m.div>
 
         {/* Courses Grid */}
         <div className="grid md:grid-cols-2 gap-8">
           {courses.map((course, index) => (
-            <motion.div
+            <m.div
               key={course.name}
               className="group relative bg-card rounded-3xl overflow-hidden border border-border hover:border-accent/30 transition-all duration-500"
               initial={{ opacity: 0, y: 40 }}
@@ -152,13 +152,13 @@ const Courses = () => {
                 {/* Header */}
                 <div className="flex items-start justify-between mb-6">
                   <div className="flex items-center gap-4">
-                    <motion.div
+                    <m.div
                       className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${course.gradient} flex items-center justify-center text-3xl shadow-lg`}
                       whileHover={{ rotate: [0, -10, 10, 0], scale: 1.1 }}
                       transition={{ duration: 0.5 }}
                     >
                       {course.icon}
-                    </motion.div>
+                    </m.div>
                     <div>
                       <h3 className="text-2xl font-heading font-bold flex items-center gap-2">
                         {course.name}
@@ -195,7 +195,7 @@ const Courses = () => {
                 {/* Features */}
                 <div className="grid grid-cols-2 gap-3 mb-8">
                   {course.features.map((feature, i) => (
-                    <motion.div
+                    <m.div
                       key={i}
                       className="flex items-center gap-2 text-sm"
                       initial={{ opacity: 0, x: -10 }}
@@ -208,7 +208,7 @@ const Courses = () => {
                         className="text-accent flex-shrink-0"
                       />
                       <span>{feature}</span>
-                    </motion.div>
+                    </m.div>
                   ))}
                 </div>
 
@@ -233,12 +233,12 @@ const Courses = () => {
                   <ArrowRight size={18} />
                 </MotionLink>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
 
         {/* Bottom CTA */}
-        <motion.div
+        <m.div
           className="mt-16 text-center"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -252,7 +252,7 @@ const Courses = () => {
               achieve their target scores
             </span>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import {
   FileText,
   Calendar,
@@ -257,17 +257,17 @@ const IELTSTabs = () => {
     <section className="py-6 bg-transparent">
       <div className="container-custom">
         {/* Section Header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="text-center mb-12"
-        ></motion.div>
+        ></m.div>
 
         {/* Tabs */}
         <div className="flex flex-wrap justify-center gap-2 md:gap-4 mb-8">
           {tabs.map((tab) => (
-            <motion.button
+            <m.button
               key={tab.id}
               onClick={() => setActiveTab(activeTab === tab.id ? null : tab.id)}
               className={`flex items-center gap-2 px-4 md:px-6 py-3 rounded-xl font-medium transition-all duration-300 border ${
@@ -279,7 +279,7 @@ const IELTSTabs = () => {
               <tab.icon className="w-4 h-4 md:w-5 md:h-5" />
               <span className="hidden sm:inline">{tab.label}</span>
               <span className="sm:hidden">{tab.label.split(" ")[0]}</span>
-            </motion.button>
+            </m.button>
           ))}
         </div>
 
@@ -287,7 +287,7 @@ const IELTSTabs = () => {
         {/* Tab Content */}
         {activeTab && (
           <AnimatePresence mode="wait">
-            <motion.div
+            <m.div
               key={activeTab}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -336,7 +336,7 @@ const IELTSTabs = () => {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       {/* Listening */}
-                      <motion.div
+                      <m.div
                         className="bg-blue-50 rounded-xl p-6 border border-blue-200"
                         whileHover={{ scale: 1.02 }}
                       >
@@ -369,10 +369,10 @@ const IELTSTabs = () => {
                             ),
                           )}
                         </ul>
-                      </motion.div>
+                      </m.div>
 
                       {/* Reading */}
-                      <motion.div
+                      <m.div
                         className="bg-emerald-50 rounded-xl p-6 border border-emerald-200"
                         whileHover={{ scale: 1.02 }}
                       >
@@ -410,10 +410,10 @@ const IELTSTabs = () => {
                             </li>
                           ))}
                         </ul>
-                      </motion.div>
+                      </m.div>
 
                       {/* Writing */}
-                      <motion.div
+                      <m.div
                         className="bg-amber-50 rounded-xl p-6 border border-amber-200"
                         whileHover={{ scale: 1.02 }}
                       >
@@ -455,10 +455,10 @@ const IELTSTabs = () => {
                             </p>
                           </div>
                         </div>
-                      </motion.div>
+                      </m.div>
 
                       {/* Speaking */}
-                      <motion.div
+                      <m.div
                         className="bg-rose-50 rounded-xl p-6 border border-rose-200"
                         whileHover={{ scale: 1.02 }}
                       >
@@ -491,7 +491,7 @@ const IELTSTabs = () => {
                             </div>
                           ))}
                         </div>
-                      </motion.div>
+                      </m.div>
                     </div>
                   </div>
                 )}
@@ -507,7 +507,7 @@ const IELTSTabs = () => {
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                       {batches.map((batch, index) => (
-                        <motion.div
+                        <m.div
                           key={batch.name}
                           initial={{ opacity: 0, y: 20 }}
                           animate={{ opacity: 1, y: 0 }}
@@ -585,7 +585,7 @@ const IELTSTabs = () => {
                               <ArrowRight className="w-4 h-4 ml-2" />
                             </Button>
                           </div>
-                        </motion.div>
+                        </m.div>
                       ))}
                     </div>
                   </div>
@@ -602,7 +602,7 @@ const IELTSTabs = () => {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                       {mockQuestions.map((mock, index) => (
-                        <motion.div
+                        <m.div
                           key={mock.category}
                           initial={{ opacity: 0, scale: 0.9 }}
                           animate={{ opacity: 1, scale: 1 }}
@@ -624,12 +624,12 @@ const IELTSTabs = () => {
                           <p className="text-muted-foreground text-sm">
                             {mock.duration}
                           </p>
-                        </motion.div>
+                        </m.div>
                       ))}
                     </div>
 
                     {/* Full Mock Test CTA */}
-                    <motion.div
+                    <m.div
                       className="bg-gradient-to-r from-emerald-500 to-teal-600 rounded-2xl p-8 text-white text-center"
                       whileHover={{ scale: 1.01 }}
                     >
@@ -677,7 +677,7 @@ const IELTSTabs = () => {
                           Start Full Mock Test
                         </Button>
                       </div>
-                    </motion.div>
+                    </m.div>
 
                     {/* Practice Features */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -722,7 +722,7 @@ const IELTSTabs = () => {
                       trainers.
                     </p>
 
-                    <motion.div
+                    <m.div
                       className="bg-gradient-to-r from-rose-500 to-red-600 rounded-2xl p-8 text-white text-center"
                       whileHover={{ scale: 1.01 }}
                     >
@@ -750,11 +750,11 @@ const IELTSTabs = () => {
                         <Play className="w-5 h-5 mr-2" />
                         Visit YouTube Channel
                       </Button>
-                    </motion.div>
+                    </m.div>
                   </div>
                 )}
               </div>
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         )}
       </div>

@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Instagram, Linkedin, ArrowUp } from "lucide-react";
 import logo from "@/assets/logo.webp";
 import logo300 from "@/assets/logo-300.webp";
@@ -58,7 +58,7 @@ const Footer = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12">
           {/* Brand */}
           <div className="lg:col-span-2">
-            <motion.img loading="lazy" decoding="async"
+            <m.img loading="lazy" decoding="async"
               src={logo}
               srcSet={`${logo300} 300w, ${logo} 420w`}
               sizes="139px"
@@ -79,7 +79,7 @@ const Footer = () => {
             {/* Social Links */}
             <div className="flex gap-3">
               {socialLinks.map((social) => (
-                <motion.a
+                <m.a
                   key={social.label}
                   href={social.href}
                   aria-label={social.label}
@@ -90,7 +90,7 @@ const Footer = () => {
                   whileTap={{ scale: 0.9 }}
                 >
                   <social.icon size={18} />
-                </motion.a>
+                </m.a>
               ))}
             </div>
           </div>
@@ -171,7 +171,7 @@ const Footer = () => {
       </div>
 
       {/* Scroll to Top */}
-      <motion.button
+      <m.button
         onClick={scrollToTop}
         aria-label="Scroll to top"
         className="fixed bottom-6 left-6 w-12 h-12 rounded-full bg-accent text-accent-foreground flex items-center justify-center shadow-lg z-50"
@@ -181,7 +181,7 @@ const Footer = () => {
         whileTap={{ scale: 0.9 }}
       >
         <ArrowUp size={20} />
-      </motion.button>
+      </m.button>
     </footer>
   );
 };

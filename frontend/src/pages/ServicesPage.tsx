@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -138,7 +138,7 @@ const ServicesPage = () => {
         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-primary/5 blur-[100px]" />
 
         <div className="container-custom relative z-10">
-          <motion.div
+          <m.div
             className="text-center max-w-4xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -158,7 +158,7 @@ const ServicesPage = () => {
               we provide end-to-end assistance at every step of your
               international education journey.
             </p>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -167,7 +167,7 @@ const ServicesPage = () => {
         <div className="container-custom">
           <div className="space-y-24">
             {services.map((service, index) => (
-              <motion.div
+              <m.div
                 key={service.title}
                 className="relative"
                 initial={{ opacity: 0, y: 40 }}
@@ -220,7 +220,7 @@ const ServicesPage = () => {
 
                   {/* Content Section */}
                   <div className={index % 2 === 1 ? "lg:order-1" : ""}>
-                    <motion.div
+                    <m.div
                       initial={{ opacity: 0, x: index % 2 === 0 ? 30 : -30 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
@@ -236,7 +236,7 @@ const ServicesPage = () => {
                       {/* Features Grid */}
                       <div className="grid sm:grid-cols-2 gap-3 mb-8">
                         {service.features.map((feature, idx) => (
-                          <motion.div
+                          <m.div
                             key={feature}
                             initial={{ opacity: 0, y: 10 }}
                             whileInView={{ opacity: 1, y: 0 }}
@@ -251,7 +251,7 @@ const ServicesPage = () => {
                             <span className="text-sm text-foreground">
                               {feature}
                             </span>
-                          </motion.div>
+                          </m.div>
                         ))}
                       </div>
                       {/*href reloads the page. Link changes the URL without reloading. */}
@@ -265,7 +265,7 @@ const ServicesPage = () => {
                           className="group-hover:translate-x-1 transition-transform"
                         />
                       </Link>
-                    </motion.div>
+                    </m.div>
                   </div>
                 </div>
 
@@ -275,7 +275,7 @@ const ServicesPage = () => {
                     <div className="w-24 h-1 bg-gradient-to-r from-transparent via-border to-transparent rounded-full" />
                   </div>
                 )}
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -286,7 +286,7 @@ const ServicesPage = () => {
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-50" />
 
         <div className="container-custom relative z-10">
-          <motion.div
+          <m.div
             className="text-center max-w-3xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -316,7 +316,7 @@ const ServicesPage = () => {
                 Call Us Now
               </a>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 

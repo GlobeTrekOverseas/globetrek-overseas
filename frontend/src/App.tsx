@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { LazyMotion, domAnimation } from "framer-motion";
 import Index from "./pages/Home";
 import ScrollToTop from "./components/ScrollToTop";
 import RouteSeo from "./components/RouteSeo";
@@ -41,41 +42,48 @@ const PageFallback = () => (
  * Everything inside the router. Rendered inside BrowserRouter in the browser
  * (App, below) and inside StaticRouter at build time (src/entry-server.tsx),
  * which pre-renders each page to HTML for search engines and AI crawlers.
+ *
+ * Animations use the slim `m` components with the domAnimation feature set
+ * (animate, exit, variants, hover/tap/focus, in-view), which is much smaller than
+ * the full `motion` bundle. `strict` makes any leftover `motion.*` usage throw,
+ * so use `m.*` in new code. Layout animations and drag need domMax instead.
  */
 export const AppContent = () => (
-  <TooltipProvider>
-    <Toaster />
-    <ScrollToTop />
-    <RouteSeo />
-    <Suspense fallback={<PageFallback />}>
-      <Routes>
-        <Route path="/" element={<Index />} />
-        <Route path="/about" element={<AboutUs />} />
-        <Route path="/power-batches" element={<PowerBatches />} />
-        <Route path="/services" element={<ServicesPage />} />
-        {/* Services pages */}
-        <Route
-          path="/university-selection"
-          element={<UniversitySelectionPage />}
-        />
-        <Route path="/visa-assistance" element={<VisaAssistancePage />} />
-        <Route path="/scholarships" element={<ScholarshipsPage />} />
-        <Route path="/pre-departure" element={<PreDeparturePage />} />
-        <Route path="/blog-live" element={<BlogLive />} />
-        <Route path="/career-counseling" element={<AcademicCounselingPage />} />
-        <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
-        <Route path="/blog/:slug" element={<BlogPost />} />
-        <Route path="/channel-partner" element={<ChannelPartnerPage />} />
-        {/* Country pages */}
-        <Route path="/country/:countrySlug" element={<CountryPage />} />
-        <Route path="/ielts" element={<IELTSPage />} />
-        {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE.
-            Also add them to public/sitemap.xml (which also drives
-            pre-rendering) and to the rewrites in vercel.json. */}
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </Suspense>
-  </TooltipProvider>
+  <LazyMotion features={domAnimation} strict>
+    <TooltipProvider>
+      <Toaster />
+      <ScrollToTop />
+      <RouteSeo />
+      <Suspense fallback={<PageFallback />}>
+        <Routes>
+          <Route path="/" element={<Index />} />
+          <Route path="/about" element={<AboutUs />} />
+          <Route path="/power-batches" element={<PowerBatches />} />
+          <Route path="/services" element={<ServicesPage />} />
+          {/* Services pages */}
+          <Route
+            path="/university-selection"
+            element={<UniversitySelectionPage />}
+          />
+          <Route path="/visa-assistance" element={<VisaAssistancePage />} />
+          <Route path="/scholarships" element={<ScholarshipsPage />} />
+          <Route path="/pre-departure" element={<PreDeparturePage />} />
+          <Route path="/blog-live" element={<BlogLive />} />
+          <Route path="/career-counseling" element={<AcademicCounselingPage />} />
+          <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/channel-partner" element={<ChannelPartnerPage />} />
+          {/* Country pages */}
+          <Route path="/country/:countrySlug" element={<CountryPage />} />
+          <Route path="/ielts" element={<IELTSPage />} />
+          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE.
+              Also add them to public/sitemap.xml (which also drives
+              pre-rendering) and to the rewrites in vercel.json. */}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
+    </TooltipProvider>
+  </LazyMotion>
 );
 
 const App = () => (

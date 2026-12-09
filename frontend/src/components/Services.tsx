@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
   GraduationCap,
@@ -11,7 +11,7 @@ import {
   Sparkles,
 } from "lucide-react";
 
-const MotionLink = motion(Link);
+const MotionLink = m.create(Link);
 
 const services = [
   {
@@ -76,7 +76,7 @@ const Services = () => {
 
       <div className="container-custom relative z-10">
         {/* Section Header */}
-        <motion.div
+        <m.div
           className="text-center max-w-3xl mx-auto mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -95,7 +95,7 @@ const Services = () => {
             From choosing the right university to settling in your new country,
             we provide end-to-end assistance at every step.
           </p>
-        </motion.div>
+        </m.div>
 
         {/* Services Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
@@ -139,7 +139,7 @@ const Services = () => {
         </div>
 
         {/* CTA */}
-        <motion.div
+        <m.div
           className="text-center mt-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -157,7 +157,7 @@ const Services = () => {
             Get Free Consultation
             <ArrowUpRight size={20} />
           </Link>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

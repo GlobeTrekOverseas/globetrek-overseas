@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Link } from "react-router-dom";
 import { 
   BookOpen, 
@@ -163,7 +163,7 @@ const PowerBatches = () => {
         <div className="absolute bottom-20 right-10 w-96 h-96 bg-primary/10 rounded-full blur-3xl floating-element-delayed" />
         
         <div className="container-custom relative">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
@@ -187,7 +187,7 @@ const PowerBatches = () => {
             </p>
             
             <div className="flex flex-wrap justify-center gap-6">
-              <motion.div 
+              <m.div 
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.3 }}
@@ -200,9 +200,9 @@ const PowerBatches = () => {
                   <p className="text-2xl font-bold text-foreground">500+</p>
                   <p className="text-sm text-muted-foreground">Students Guided</p>
                 </div>
-              </motion.div>
+              </m.div>
               
-              <motion.div 
+              <m.div 
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.4 }}
@@ -215,9 +215,9 @@ const PowerBatches = () => {
                   <p className="text-2xl font-bold text-foreground">98%</p>
                   <p className="text-sm text-muted-foreground">Success Rate</p>
                 </div>
-              </motion.div>
+              </m.div>
               
-              <motion.div 
+              <m.div 
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.5 }}
@@ -230,9 +230,9 @@ const PowerBatches = () => {
                   <p className="text-2xl font-bold text-foreground">100%</p>
                   <p className="text-sm text-muted-foreground">Student Satisfaction</p>
                 </div>
-              </motion.div>
+              </m.div>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -241,7 +241,7 @@ const PowerBatches = () => {
         <div className="container-custom">
           <div className="space-y-24">
             {batches.map((batch, index) => (
-              <motion.div
+              <m.div
                 key={batch.id}
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -307,7 +307,7 @@ const PowerBatches = () => {
                   
                   {/* Content Section - 3 columns */}
                   <div className={`lg:col-span-3 space-y-6 ${index % 2 === 1 ? "lg:order-1" : ""}`}>
-                    <motion.div
+                    <m.div
                       initial={{ opacity: 0, x: index % 2 === 0 ? 30 : -30 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
@@ -332,7 +332,7 @@ const PowerBatches = () => {
                           <span className="text-sm font-medium">{batch.studentsPlaced} Placed</span>
                         </div>
                       </div>
-                    </motion.div>
+                    </m.div>
                     
                     {/* Features */}
                     <div className="bg-gradient-to-br from-muted/50 to-muted/30 rounded-2xl p-6 border border-border/30">
@@ -342,7 +342,7 @@ const PowerBatches = () => {
                       </h3>
                       <ul className="grid sm:grid-cols-2 gap-3">
                         {batch.features.map((feature, i) => (
-                          <motion.li
+                          <m.li
                             key={i}
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
@@ -352,7 +352,7 @@ const PowerBatches = () => {
                           >
                             <CheckCircle2 className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
                             <span className="text-sm">{feature}</span>
-                          </motion.li>
+                          </m.li>
                         ))}
                       </ul>
                     </div>
@@ -420,7 +420,7 @@ const PowerBatches = () => {
                     <div className="w-24 h-1 bg-gradient-to-r from-transparent via-border to-transparent rounded-full" />
                   </div>
                 )}
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -429,7 +429,7 @@ const PowerBatches = () => {
       {/* Why Choose Our Batches */}
       <section className="section-padding bg-secondary/30">
         <div className="container-custom">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -446,7 +446,7 @@ const PowerBatches = () => {
             <p className="text-muted-foreground text-lg">
               Experience the difference with our proven methodology and expert guidance
             </p>
-          </motion.div>
+          </m.div>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
@@ -471,7 +471,7 @@ const PowerBatches = () => {
                 description: "Re-training available if target not achieved"
               }
             ].map((item, index) => (
-              <motion.div
+              <m.div
                 key={item.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -484,7 +484,7 @@ const PowerBatches = () => {
                 </div>
                 <h3 className="font-heading font-bold text-foreground mb-2">{item.title}</h3>
                 <p className="text-sm text-muted-foreground">{item.description}</p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -496,7 +496,7 @@ const PowerBatches = () => {
         <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-accent/10 rounded-full blur-[100px]" />
         
         <div className="container-custom relative z-10">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -525,7 +525,7 @@ const PowerBatches = () => {
                 Call:+91 93113 31899
               </a>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 

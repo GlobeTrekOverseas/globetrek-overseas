@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   Menu,
@@ -14,7 +14,7 @@ import logo from "@/assets/logo.webp";
 import logo300 from "@/assets/logo-300.webp";
 
 // Create motion-enabled Link component
-const MotionLink = motion(Link);
+const MotionLink = m.create(Link);
 
 interface NavbarProps {
   onOpenConsultation?: () => void;
@@ -68,7 +68,7 @@ const Navbar = ({ onOpenConsultation }: NavbarProps) => {
       {/* Animated Top Bar */}
       <div className="bg-gradient-to-r from-primary via-globe-blue-light to-primary text-primary-foreground py-2.5 hidden md:block relative overflow-hidden">
         {/* Animated background shimmer */}
-        <motion.div
+        <m.div
           className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent"
           animate={{ x: ["-100%", "100%"] }}
           transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
@@ -76,7 +76,7 @@ const Navbar = ({ onOpenConsultation }: NavbarProps) => {
 
         <div className="container-custom flex justify-between items-center text-sm relative z-10">
           <div className="flex items-center gap-8">
-            <motion.a
+            <m.a
               href="tel:+919311331899"
               className="flex items-center gap-2 hover:text-accent transition-colors group"
               whileHover={{ scale: 1.02 }}
@@ -85,8 +85,8 @@ const Navbar = ({ onOpenConsultation }: NavbarProps) => {
                 <Phone size={12} />
               </div>
               <span className="font-medium">+91 93113 31899</span>
-            </motion.a>
-            <motion.a
+            </m.a>
+            <m.a
               href="mailto:headoffice@globetrekoverseas.com"
               className="flex items-center gap-2 hover:text-accent transition-colors group"
               whileHover={{ scale: 1.02 }}
@@ -97,7 +97,7 @@ const Navbar = ({ onOpenConsultation }: NavbarProps) => {
               <span className="font-medium">
                 headoffice@globetrekoverseas.com
               </span>
-            </motion.a>
+            </m.a>
             <div className="flex items-center gap-2 text-primary-foreground/80">
               <div className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center">
                 <MapPin size={12} />
@@ -105,7 +105,7 @@ const Navbar = ({ onOpenConsultation }: NavbarProps) => {
               <span>Sector 90, Noida, Uttar Pradesh</span>
             </div>
           </div>
-          <motion.div
+          <m.div
             className="flex items-center gap-2 bg-accent/50 px-4 py-1.5 rounded-full"
             animate={{ scale: [1, 1.02, 1] }}
             transition={{ duration: 2, repeat: Infinity }}
@@ -114,12 +114,12 @@ const Navbar = ({ onOpenConsultation }: NavbarProps) => {
             <span className="text-white font-semibold">
               Your Gateway to Global Education
             </span>
-          </motion.div>
+          </m.div>
         </div>
       </div>
 
       {/* Main Navbar */}
-      <motion.nav
+      <m.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
@@ -138,7 +138,7 @@ const Navbar = ({ onOpenConsultation }: NavbarProps) => {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >
-              <motion.img
+              <m.img
                 src={logo}
                 // Shown ~162px wide: phones get the 300px file, 3x screens the 420px one.
                 srcSet={`${logo300} 300w, ${logo} 420w`}
@@ -171,7 +171,7 @@ const Navbar = ({ onOpenConsultation }: NavbarProps) => {
                   whileHover={{ y: -2 }}
                 >
                   {link.name}
-                  <motion.span
+                  <m.span
                     className="absolute bottom-1 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-accent rounded-full"
                     whileHover={{ width: "60%" }}
                     transition={{ duration: 0.2 }}
@@ -181,7 +181,7 @@ const Navbar = ({ onOpenConsultation }: NavbarProps) => {
             </div>
 
             {/* CTA Button */}
-            <motion.button
+            <m.button
               onClick={onOpenConsultation}
               className="hidden lg:flex items-center gap-2 bg-gradient-to-r from-accent to-globe-green-light text-accent-foreground font-semibold px-6 py-3 rounded-xl shadow-accent hover:shadow-lg transition-all"
               initial={{ opacity: 0, scale: 0.8 }}
@@ -192,10 +192,10 @@ const Navbar = ({ onOpenConsultation }: NavbarProps) => {
             >
               <CalendarCheck size={16} />
               Book Consultation
-            </motion.button>
+            </m.button>
 
             {/* Mobile Menu Button */}
-            <motion.button
+            <m.button
               className="lg:hidden p-2.5 text-foreground bg-secondary rounded-xl"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
@@ -203,14 +203,14 @@ const Navbar = ({ onOpenConsultation }: NavbarProps) => {
               whileTap={{ scale: 0.9 }}
             >
               {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </motion.button>
+            </m.button>
           </div>
         </div>
 
         {/* Mobile Menu */}
         <AnimatePresence>
           {isMobileMenuOpen && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
@@ -237,7 +237,7 @@ const Navbar = ({ onOpenConsultation }: NavbarProps) => {
                     {link.name}
                   </MotionLink>
                 ))}
-                <motion.button
+                <m.button
                   className="block w-full bg-gradient-to-r from-accent to-globe-green-light text-accent-foreground font-semibold text-center py-4 rounded-xl mt-4"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -249,12 +249,12 @@ const Navbar = ({ onOpenConsultation }: NavbarProps) => {
                 >
                   <CalendarCheck className="inline-block w-4 h-4 mr-2" />
                   Book Consultation
-                </motion.button>
+                </m.button>
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
-      </motion.nav>
+      </m.nav>
     </>
   );
 };

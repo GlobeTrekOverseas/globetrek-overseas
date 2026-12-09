@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { X, GraduationCap, Sparkles, Send } from "lucide-react";
 import {
   Dialog,
@@ -141,13 +141,13 @@ const ConsultationPopup = ({ isOpen, onClose }: ConsultationPopupProps) => {
         <div className="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-primary/20 to-transparent rounded-full blur-2xl" />
 
         <DialogHeader className="relative">
-          <motion.div
+          <m.div
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             className="mx-auto mb-2 w-16 h-16 rounded-full bg-gradient-to-br from-primary to-accent hidden sm:flex items-center justify-center"
           >
             <GraduationCap className="w-8 h-8 text-white" />
-          </motion.div>
+          </m.div>
           <DialogTitle className="text-center text-xl sm:text-2xl font-bold pr-6 sm:pr-0 bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
             Free Career Consultation
           </DialogTitle>
@@ -393,7 +393,7 @@ const ConsultationPopup = ({ isOpen, onClose }: ConsultationPopupProps) => {
           </div>
 
           {/* Submit Button */}
-          <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+          <m.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
             <Button
               type="submit"
               className="w-full bg-gradient-to-r from-accent to-globe-green-light hover:from-accent/90 hover:to-globe-green-light/90 text-white font-semibold py-5 sm:py-6 rounded-xl shadow-lg"
@@ -402,7 +402,7 @@ const ConsultationPopup = ({ isOpen, onClose }: ConsultationPopupProps) => {
               Book Your Free Consultation
               <Send className="w-4 h-4 ml-2" />
             </Button>
-          </motion.div>
+          </m.div>
 
           <p className="text-center text-xs text-muted-foreground">
             🔒 Your information is secure and will never be shared

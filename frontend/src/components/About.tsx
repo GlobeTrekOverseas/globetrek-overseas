@@ -1,8 +1,8 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Link } from "react-router-dom";
 import { CheckCircle, Award, Shield, Heart } from "lucide-react";
 
-const MotionLink = motion(Link);
+const MotionLink = m.create(Link);
 
 const features = [
   {
@@ -46,7 +46,7 @@ const About = () => {
       <div className="container-custom relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Content */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -70,7 +70,7 @@ const About = () => {
             {/* Highlights */}
             <div className="grid sm:grid-cols-2 gap-4 mb-8">
               {highlights.map((highlight, index) => (
-                <motion.div
+                <m.div
                   key={index}
                   className="flex items-start gap-3"
                   initial={{ opacity: 0, y: 20 }}
@@ -80,7 +80,7 @@ const About = () => {
                 >
                   <CheckCircle className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
                   <span className="text-foreground">{highlight}</span>
-                </motion.div>
+                </m.div>
               ))}
             </div>
 
@@ -92,10 +92,10 @@ const About = () => {
             >
               Learn More About Us
             </MotionLink>
-          </motion.div>
+          </m.div>
 
           {/* Features Cards */}
-          <motion.div
+          <m.div
             className="space-y-6"
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -103,7 +103,7 @@ const About = () => {
             transition={{ duration: 0.6 }}
           >
             {features.map((feature, index) => (
-              <motion.div
+              <m.div
                 key={feature.title}
                 className="card-elevated p-6 flex items-start gap-5 border border-border"
                 initial={{ opacity: 0, y: 20 }}
@@ -121,11 +121,11 @@ const About = () => {
                   </h3>
                   <p className="text-muted-foreground">{feature.description}</p>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
 
             {/* Stats Card */}
-            <motion.div
+            <m.div
               className="bg-primary text-primary-foreground p-8 rounded-2xl"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -148,8 +148,8 @@ const About = () => {
                   </div>
                 ))}
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         </div>
       </div>
     </section>

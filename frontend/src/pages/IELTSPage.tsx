@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import {
@@ -247,7 +247,7 @@ const IELTSPage = () => {
         </div>
 
         <div className="container-custom relative z-10 py-20">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
@@ -287,7 +287,7 @@ const IELTSPage = () => {
                 </Button>
               </a>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -317,7 +317,7 @@ const IELTSPage = () => {
                 subtitle: "Find IELTS Strategy Videos",
               },
             ].map((item, index) => (
-              <motion.div
+              <m.div
                 key={item.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -338,7 +338,7 @@ const IELTSPage = () => {
                     </p>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -350,7 +350,7 @@ const IELTSPage = () => {
       {/* What is IELTS */}
       <section className="section-padding bg-background">
         <div className="container-custom">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -397,14 +397,14 @@ const IELTSPage = () => {
                 </p>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
       {/* Why IELTS */}
       <section className="section-padding bg-muted/30">
         <div className="container-custom">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -417,11 +417,11 @@ const IELTSPage = () => {
               Your gateway to global education, career, and migration
               opportunities
             </p>
-          </motion.div>
+          </m.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {whyIelts.map((item, index) => (
-              <motion.div
+              <m.div
                 key={item.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -438,7 +438,7 @@ const IELTSPage = () => {
                 <p className="text-muted-foreground text-sm">
                   {item.description}
                 </p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -447,7 +447,7 @@ const IELTSPage = () => {
       {/* 4 Core Modules */}
       <section className="section-padding bg-background">
         <div className="container-custom">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -460,11 +460,11 @@ const IELTSPage = () => {
               Our comprehensive curriculum focuses on developing all four core
               language skills
             </p>
-          </motion.div>
+          </m.div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {modules.map((module, index) => (
-              <motion.div
+              <m.div
                 key={module.title}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -502,7 +502,7 @@ const IELTSPage = () => {
                     ))}
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -511,7 +511,7 @@ const IELTSPage = () => {
       {/* Curriculum */}
       <section className="section-padding bg-gradient-to-br from-primary/5 via-background to-accent/5">
         <div className="container-custom">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -524,11 +524,11 @@ const IELTSPage = () => {
               A detailed week-by-week breakdown of our comprehensive IELTS
               preparation curriculum
             </p>
-          </motion.div>
+          </m.div>
 
           <div className="max-w-4xl mx-auto">
             {curriculum.map((item, index) => (
-              <motion.div
+              <m.div
                 key={item.week}
                 initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -552,7 +552,7 @@ const IELTSPage = () => {
                   </div>
                   <p className="text-muted-foreground">{item.goals}</p>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -561,7 +561,7 @@ const IELTSPage = () => {
       {/* Registration Process */}
       <section className="section-padding bg-background">
         <div className="container-custom">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -574,11 +574,11 @@ const IELTSPage = () => {
               Registering for IELTS is simple — and our experts make it even
               easier!
             </p>
-          </motion.div>
+          </m.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
             {registrationSteps.map((item, index) => (
-              <motion.div
+              <m.div
                 key={item.step}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -603,7 +603,7 @@ const IELTSPage = () => {
                     →
                   </div>
                 )}
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -612,7 +612,7 @@ const IELTSPage = () => {
       {/* Why Choose Globetrek */}
       <section className="section-padding bg-gradient-to-br from-primary to-primary/80">
         <div className="container-custom">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -621,11 +621,11 @@ const IELTSPage = () => {
             <h2 className="font-serif text-3xl md:text-4xl font-bold text-white mb-4">
               Why Choose Globetrek Overseas for IELTS?
             </h2>
-          </motion.div>
+          </m.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {whyGlobetrek.map((item, index) => (
-              <motion.div
+              <m.div
                 key={item.title}
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
@@ -640,7 +640,7 @@ const IELTSPage = () => {
                   {item.title}
                 </h3>
                 <p className="text-white/80 text-sm">{item.description}</p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -649,7 +649,7 @@ const IELTSPage = () => {
       {/* Additional Inclusions */}
       <section className="section-padding bg-muted/30">
         <div className="container-custom">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -661,11 +661,11 @@ const IELTSPage = () => {
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Extra resources and support included with all batch durations
             </p>
-          </motion.div>
+          </m.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {additionalInclusions.map((item, index) => (
-              <motion.div
+              <m.div
                 key={item.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -684,7 +684,7 @@ const IELTSPage = () => {
                     {item.description}
                   </p>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -693,7 +693,7 @@ const IELTSPage = () => {
       {/* CTA Section */}
       <section className="section-padding bg-gradient-to-br from-accent/10 via-background to-primary/10">
         <div className="container-custom">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -726,7 +726,7 @@ const IELTSPage = () => {
                 </Button>
               </Link>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
       <IELTSEnrollModal

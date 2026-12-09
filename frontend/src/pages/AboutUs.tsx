@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Target, Eye, Heart, Users, Award, Globe, BookOpen, CheckCircle, ArrowRight, Star, Handshake, Quote, MessageCircle, GraduationCap, Plane, FileCheck, Trophy } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -163,7 +163,7 @@ const whyChooseUs = [
   "Personalized attention to every student",
 ];
 
-const MotionLink = motion(Link);
+const MotionLink = m.create(Link);
 
 const AboutUs = () => {
   return (
@@ -183,20 +183,20 @@ const AboutUs = () => {
         </div>
 
         {/* Decorative Elements */}
-        <motion.div
+        <m.div
           className="absolute top-20 right-20 w-64 h-64 bg-accent/20 rounded-full blur-3xl"
           animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
           transition={{ duration: 5, repeat: Infinity }}
         />
 
         <div className="container-custom relative z-10 py-20">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             className="max-w-2xl"
           >
-            <motion.span
+            <m.span
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-white font-medium text-sm mb-6 backdrop-blur-sm"
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -204,7 +204,7 @@ const AboutUs = () => {
             >
               <Globe className="w-4 h-4" />
               About GlobeTrek Overseas
-            </motion.span>
+            </m.span>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold text-white mb-6 leading-tight">
               Turning Dreams into{" "}
@@ -230,7 +230,7 @@ const AboutUs = () => {
                 Get Started
                 <ArrowRight className="w-4 h-4" />
               </MotionLink>
-              <motion.button
+              <m.button
                 onClick={() =>
                   document
                     .getElementById("services")
@@ -241,9 +241,9 @@ const AboutUs = () => {
                 whileTap={{ scale: 0.95 }}
               >
                 Our Services
-              </motion.button>
+              </m.button>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -252,7 +252,7 @@ const AboutUs = () => {
         <div className="container-custom">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
-              <motion.div
+              <m.div
                 key={stat.label}
                 className="text-center"
                 initial={{ opacity: 0, y: 20 }}
@@ -266,7 +266,7 @@ const AboutUs = () => {
                 <div className="text-sm text-primary-foreground/80">
                   {stat.label}
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -276,7 +276,7 @@ const AboutUs = () => {
       <section className="section-padding bg-background">
         <div className="container-custom">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -309,9 +309,9 @@ const AboutUs = () => {
                 At GlobeTrek Overseas, every success story reflects our commitment  because a student’s achievement is the true measure of our excellence.
                 </p>
               </div>
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               className="relative"
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -327,7 +327,7 @@ const AboutUs = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent" />
               </div>
               {/* Decorative badge */}
-              <motion.div
+              <m.div
                 className="absolute -bottom-6 -left-6 bg-accent text-accent-foreground p-6 rounded-2xl shadow-lg"
                 initial={{ scale: 0 }}
                 whileInView={{ scale: 1 }}
@@ -336,8 +336,8 @@ const AboutUs = () => {
               >
                 <div className="text-3xl font-bold">500+</div>
                 <div className="text-sm">Onboarded</div>
-              </motion.div>
-            </motion.div>
+              </m.div>
+            </m.div>
           </div>
         </div>
       </section>
@@ -345,7 +345,7 @@ const AboutUs = () => {
       {/* Mission Vision Values */}
       <section className="section-padding bg-secondary/30">
         <div className="container-custom">
-          <motion.div
+          <m.div
             className="text-center max-w-2xl mx-auto mb-16"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -357,11 +357,11 @@ const AboutUs = () => {
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold">
               Mission, Vision & <span className="text-accent">Values</span>
             </h2>
-          </motion.div>
+          </m.div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {values.map((item, index) => (
-              <motion.div
+              <m.div
                 key={item.title}
                 className="group relative bg-background rounded-2xl p-8 shadow-elegant border border-border overflow-hidden"
                 initial={{ opacity: 0, y: 30 }}
@@ -387,7 +387,7 @@ const AboutUs = () => {
                 <p className="text-muted-foreground leading-relaxed">
                   {item.description}
                 </p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -396,7 +396,7 @@ const AboutUs = () => {
       {/* Services Section */}
       <section id="services" className="section-padding bg-background">
         <div className="container-custom">
-          <motion.div
+          <m.div
             className="text-center max-w-2xl mx-auto mb-16"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -412,11 +412,11 @@ const AboutUs = () => {
               Comprehensive suite of services designed to provide students with
               a stress-free overseas education journey.
             </p>
-          </motion.div>
+          </m.div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {services.slice(0, 4).map((service, index) => (
-              <motion.div
+              <m.div
                 key={service.title}
                 className="group p-6 bg-secondary/50 rounded-2xl border border-border hover:bg-background hover:shadow-elegant transition-all duration-300"
                 initial={{ opacity: 0, y: 30 }}
@@ -434,14 +434,14 @@ const AboutUs = () => {
                 <p className="text-sm text-muted-foreground">
                   {service.description}
                 </p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
 
           {/* Second row with 3 cards centered */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6 max-w-4xl mx-auto">
             {services.slice(4).map((service, index) => (
-              <motion.div
+              <m.div
                 key={service.title}
                 className="group p-6 bg-secondary/50 rounded-2xl border border-border hover:bg-background hover:shadow-elegant transition-all duration-300"
                 initial={{ opacity: 0, y: 30 }}
@@ -459,7 +459,7 @@ const AboutUs = () => {
                 <p className="text-sm text-muted-foreground">
                   {service.description}
                 </p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -468,7 +468,7 @@ const AboutUs = () => {
       {/* Meet Our Team Section */}
       <section className="section-padding bg-secondary/30">
         <div className="container-custom">
-          <motion.div
+          <m.div
             className="text-center max-w-2xl mx-auto mb-16"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -485,10 +485,10 @@ const AboutUs = () => {
               Our dedicated team of experienced professionals is here to guide
               you every step of the way.
             </p>
-          </motion.div>
+          </m.div>
 
           {/* Team Group Photo */}
-          <motion.div
+          <m.div
             className="relative rounded-2xl overflow-hidden shadow-elegant mb-16"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -508,7 +508,7 @@ const AboutUs = () => {
                 Dedicated professionals committed to your success
               </p>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -516,7 +516,7 @@ const AboutUs = () => {
       {/* Global Partnerships Section */}
       <section className="section-padding bg-background">
         <div className="container-custom">
-          <motion.div
+          <m.div
             className="text-center max-w-2xl mx-auto mb-16"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -534,10 +534,10 @@ const AboutUs = () => {
               universities across 20+ countries, ensuring our students have
               access to the best educational opportunities worldwide.
             </p>
-          </motion.div>
+          </m.div>
 
           {/* Global Network Map */}
-          <motion.div
+          <m.div
             className="relative rounded-2xl overflow-hidden shadow-elegant mb-12"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -552,7 +552,7 @@ const AboutUs = () => {
             <div className="absolute bottom-0 left-0 right-0 p-8">
               <div className="flex flex-wrap gap-4">
                 {partnerCountries.map((country, index) => (
-                  <motion.div
+                  <m.div
                     key={country.name}
                     className="bg-white/90 backdrop-blur-sm px-4 py-2 rounded-lg"
                     initial={{ opacity: 0, scale: 0.8 }}
@@ -566,14 +566,14 @@ const AboutUs = () => {
                     <span className="text-muted-foreground ml-1">
                       {country.name}
                     </span>
-                  </motion.div>
+                  </m.div>
                 ))}
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <motion.div
+            <m.div
               className="relative rounded-2xl overflow-hidden shadow-elegant"
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -584,9 +584,9 @@ const AboutUs = () => {
                 alt="Partner Universities"
                 className="w-full h-auto"
               />
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -608,7 +608,7 @@ const AboutUs = () => {
                   "Priority processing for applications",
                   "Annual university visits and webinars",
                 ].map((item, index) => (
-                  <motion.div
+                  <m.div
                     key={index}
                     className="flex items-start gap-3"
                     initial={{ opacity: 0, x: 20 }}
@@ -618,14 +618,14 @@ const AboutUs = () => {
                   >
                     <CheckCircle className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
                     <span className="text-foreground">{item}</span>
-                  </motion.div>
+                  </m.div>
                 ))}
               </div>
-            </motion.div>
+            </m.div>
           </div>
 
           {/* Partnership Meeting Image */}
-          <motion.div
+          <m.div
             className="relative rounded-2xl overflow-hidden shadow-elegant mt-12"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -645,7 +645,7 @@ const AboutUs = () => {
                 Strengthening partnerships for student success
               </p>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -655,7 +655,7 @@ const AboutUs = () => {
         <div className="absolute bottom-0 left-0 w-64 h-64 bg-white/5 rounded-full blur-3xl" />
 
         <div className="container-custom relative z-10">
-          <motion.div
+          <m.div
             className="text-center max-w-2xl mx-auto mb-16"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -672,9 +672,9 @@ const AboutUs = () => {
               Moments that define our journey and celebrate our achievements
               together
             </p>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             className="relative rounded-2xl overflow-hidden shadow-elegant"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -685,14 +685,14 @@ const AboutUs = () => {
               alt="GlobeTrek Company Events and Celebrations"
               className="w-full h-auto"
             />
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
       {/* Student Insights / Testimonials Section */}
       <section className="section-padding bg-background">
         <div className="container-custom">
-          <motion.div
+          <m.div
             className="text-center max-w-2xl mx-auto mb-16"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -709,11 +709,11 @@ const AboutUs = () => {
               Hear from students who have successfully achieved their dreams of
               studying abroad with our guidance.
             </p>
-          </motion.div>
+          </m.div>
 
           <div className="grid lg:grid-cols-2 gap-12 items-start">
             {/* Student Success Image */}
-            <motion.div
+            <m.div
               className="relative rounded-2xl overflow-hidden shadow-elegant"
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -725,7 +725,7 @@ const AboutUs = () => {
                 className="w-full h-auto"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent" />
-              <motion.div
+              <m.div
                 className="absolute bottom-6 left-6 right-6 bg-white/90 backdrop-blur-sm p-4 rounded-xl"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -741,13 +741,13 @@ const AboutUs = () => {
                     </div>
                   </div>
                 </div>
-              </motion.div>
-            </motion.div>
+              </m.div>
+            </m.div>
 
             {/* Testimonials with Student Photos */}
             <div className="space-y-6">
               {studentTestimonials.map((testimonial, index) => (
-                <motion.div
+                <m.div
                   key={testimonial.name}
                   className="bg-secondary/50 p-6 rounded-2xl border border-border relative"
                   initial={{ opacity: 0, x: 20 }}
@@ -789,7 +789,7 @@ const AboutUs = () => {
                       </div>
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               ))}
             </div>
           </div>
@@ -800,7 +800,7 @@ const AboutUs = () => {
       <section className="section-padding bg-secondary/30">
         <div className="container-custom">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -815,7 +815,7 @@ const AboutUs = () => {
                Known for dependable guidance and proven results.
                We empower students to pursue global education opportunities with clarity and confidence.
               </p>
-              <motion.a
+              <m.a
                 href="/#contact"
                 className="btn-primary inline-flex items-center gap-2"
                 whileHover={{ scale: 1.05 }}
@@ -823,17 +823,17 @@ const AboutUs = () => {
               >
                 Start Your Journey
                 <ArrowRight className="w-4 h-4" />
-              </motion.a>
-            </motion.div>
+              </m.a>
+            </m.div>
 
-            <motion.div
+            <m.div
               className="grid sm:grid-cols-2 gap-4"
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
               {whyChooseUs.map((item, index) => (
-                <motion.div
+                <m.div
                   key={index}
                   className="flex items-start gap-3 bg-background p-4 rounded-xl border border-border shadow-sm"
                   initial={{ opacity: 0, y: 20 }}
@@ -843,28 +843,28 @@ const AboutUs = () => {
                 >
                   <CheckCircle className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
                   <span className="text-sm">{item}</span>
-                </motion.div>
+                </m.div>
               ))}
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
 
       {/* Inspirational Message Section */}
       <section className="section-padding bg-gradient-to-br from-primary via-primary to-primary/90 text-primary-foreground relative overflow-hidden">
-        <motion.div
+        <m.div
           className="absolute top-10 left-10 w-40 h-40 bg-accent/20 rounded-full blur-3xl"
           animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.5, 0.3] }}
           transition={{ duration: 5, repeat: Infinity }}
         />
-        <motion.div
+        <m.div
           className="absolute bottom-10 right-10 w-60 h-60 bg-white/10 rounded-full blur-3xl"
           animate={{ scale: [1, 1.2, 1] }}
           transition={{ duration: 4, repeat: Infinity }}
         />
 
         <div className="container-custom relative z-10">
-          <motion.div
+          <m.div
             className="text-center max-w-4xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -884,25 +884,25 @@ const AboutUs = () => {
             <p className="text-primary-foreground/60 italic">
               — The GlobeTrek Team
             </p>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
       {/* CTA Section */}
       <section className="section-padding bg-background">
         <div className="container-custom">
-          <motion.div
+          <m.div
             className="bg-gradient-to-r from-accent/10 via-primary/5 to-accent/10 rounded-3xl p-12 text-center relative overflow-hidden"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <motion.div
+            <m.div
               className="absolute top-10 left-10 w-20 h-20 bg-accent/20 rounded-full blur-2xl"
               animate={{ scale: [1, 1.3, 1] }}
               transition={{ duration: 3, repeat: Infinity }}
             />
-            <motion.div
+            <m.div
               className="absolute bottom-10 right-10 w-32 h-32 bg-primary/10 rounded-full blur-2xl"
               animate={{ scale: [1, 1.2, 1] }}
               transition={{ duration: 4, repeat: Infinity }}
@@ -917,7 +917,7 @@ const AboutUs = () => {
                 Book a free consultation with our expert counselors and take the
                 first step towards your dream of studying abroad.
               </p>
-              <motion.a
+              <m.a
                 href="/#contact"
                 className="btn-primary inline-flex items-center gap-2"
                 whileHover={{ scale: 1.05 }}
@@ -925,9 +925,9 @@ const AboutUs = () => {
               >
                 Book Free Consultation
                 <ArrowRight className="w-4 h-4" />
-              </motion.a>
+              </m.a>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 

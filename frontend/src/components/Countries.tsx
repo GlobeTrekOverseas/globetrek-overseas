@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Link } from "react-router-dom";
 import { MapPin, Users, GraduationCap, ArrowRight } from "lucide-react";
 
@@ -64,7 +64,7 @@ const Countries = () => {
     <section id="countries" className="section-padding bg-background">
       <div className="container-custom">
         {/* Section Header */}
-        <motion.div
+        <m.div
           className="text-center max-w-3xl mx-auto mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -83,13 +83,13 @@ const Countries = () => {
             We help students pursue education in top countries worldwide.
             Explore opportunities that match your aspirations.
           </p>
-        </motion.div>
+        </m.div>
 
         {/* Countries Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {countries.map((country, index) => (
             <Link to={`/country/${country.slug}`} key={country.name}>
-              <motion.div
+              <m.div
                 key={country.name}
                 className="group relative rounded-3xl overflow-hidden cursor-pointer"
                 initial={{ opacity: 0, y: 30 }}
@@ -153,7 +153,7 @@ const Countries = () => {
                     </span>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             </Link>
           ))}
         </div>

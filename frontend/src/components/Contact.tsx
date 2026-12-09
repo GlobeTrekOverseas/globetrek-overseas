@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   MapPin,
   Phone,
@@ -81,7 +81,7 @@ const Contact = () => {
 
       <div className="container-custom relative z-10">
         {/* Section Header */}
-        <motion.div
+        <m.div
           className="text-center max-w-3xl mx-auto mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -99,11 +99,11 @@ const Contact = () => {
             Ready to take the first step? Contact us for a free consultation and
             let us help you achieve your international education goals.
           </p>
-        </motion.div>
+        </m.div>
 
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Contact Form */}
-          <motion.div
+          <m.div
             className="card-elevated p-8 lg:p-10"
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -211,7 +211,7 @@ const Contact = () => {
                 />
               </div>
 
-              <motion.button
+              <m.button
                 type="submit"
                 className="w-full btn-accent flex items-center justify-center gap-2"
                 whileHover={{ scale: 1.01 }}
@@ -219,12 +219,12 @@ const Contact = () => {
               >
                 Send Message
                 <Send size={18} />
-              </motion.button>
+              </m.button>
             </form>
-          </motion.div>
+          </m.div>
 
           {/* Contact Info */}
-          <motion.div
+          <m.div
             className="space-y-6"
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -232,7 +232,7 @@ const Contact = () => {
             transition={{ duration: 0.6 }}
           >
             {contactInfo.map((info, index) => (
-              <motion.div
+              <m.div
                 key={info.title}
                 className="card-elevated p-6 flex items-start gap-5"
                 initial={{ opacity: 0, y: 20 }}
@@ -280,11 +280,11 @@ const Contact = () => {
                     );
                   })}
                 </div>
-              </motion.div>
+              </m.div>
             ))}
 
             {/* WhatsApp CTA */}
-            <motion.a
+            <m.a
               href="https://wa.me/919311331899"
               target="_blank"
               rel="noopener noreferrer"
@@ -310,8 +310,8 @@ const Contact = () => {
                 size={24}
                 className="group-hover:translate-x-2 transition-transform"
               />
-            </motion.a>
-          </motion.div>
+            </m.a>
+          </m.div>
         </div>
       </div>
     </section>

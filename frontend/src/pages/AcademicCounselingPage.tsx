@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -157,7 +157,7 @@ const AcademicCounselingPage = () => {
         </div>
 
         <div className="container-custom relative z-10 py-32">
-          <motion.div
+          <m.div
             className="max-w-3xl"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -193,14 +193,14 @@ const AcademicCounselingPage = () => {
                 Free Counseling
               </a>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
       {/* Counseling Services Section */}
       <section className="section-padding bg-gradient-to-br from-background via-muted/30 to-background">
         <div className="container-custom">
-          <motion.div
+          <m.div
             className="text-center mb-16"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -218,11 +218,11 @@ const AcademicCounselingPage = () => {
               Our expert counselors help you identify the right academic path based on your
               interests, skills, and career aspirations.
             </p>
-          </motion.div>
+          </m.div>
 
           <div className="grid md:grid-cols-2 gap-6">
             {counselingServices.map((service, index) => (
-              <motion.div
+              <m.div
                 key={service.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -241,7 +241,7 @@ const AcademicCounselingPage = () => {
                     <p className="text-muted-foreground">{service.description}</p>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -250,7 +250,7 @@ const AcademicCounselingPage = () => {
       {/* Featured Courses Section */}
       <section className="section-padding">
         <div className="container-custom">
-          <motion.div
+          <m.div
             className="text-center mb-16"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -268,11 +268,11 @@ const AcademicCounselingPage = () => {
               Choose from our comprehensive range of exam preparation courses designed
               to help you achieve your target scores.
             </p>
-          </motion.div>
+          </m.div>
 
           <div className="grid md:grid-cols-2 gap-8">
             {courses.map((course, index) => (
-              <motion.div
+              <m.div
                 key={course.title}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -322,7 +322,7 @@ const AcademicCounselingPage = () => {
                     </Link>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -331,7 +331,7 @@ const AcademicCounselingPage = () => {
       {/* Why Choose Us Section */}
       <section className="section-padding bg-gradient-to-br from-primary/5 via-background to-accent/5">
         <div className="container-custom">
-          <motion.div
+          <m.div
             className="text-center mb-16"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -345,11 +345,11 @@ const AcademicCounselingPage = () => {
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold mb-4">
               Your Success is Our <span className="text-accent italic">Priority</span>
             </h2>
-          </motion.div>
+          </m.div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {whyChooseUs.map((item, index) => (
-              <motion.div
+              <m.div
                 key={item.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -364,7 +364,7 @@ const AcademicCounselingPage = () => {
                   {item.title}
                 </h3>
                 <p className="text-muted-foreground">{item.description}</p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -375,7 +375,7 @@ const AcademicCounselingPage = () => {
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-50" />
 
         <div className="container-custom relative z-10">
-          <motion.div
+          <m.div
             className="text-center max-w-3xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -404,7 +404,7 @@ const AcademicCounselingPage = () => {
                 Free Counseling
               </a>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
