@@ -22,8 +22,20 @@ const server = await import(
   pathToFileURL(path.join(root, "dist-ssr", "entry-server.js")).href
 );
 
-const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
-fs.writeFileSync(path.join(dist, "app-shell.html"), template);
+const shell = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+fs.writeFileSync(path.join(dist, "app-shell.html"), shell);
+
+// Inline the stylesheet into the pre-rendered pages: it is small (~13 KB compressed)
+// and otherwise costs a render-blocking request before the first paint.
+// app-shell.html and 404.html keep the normal <link>.
+const cssLink = /<link rel="stylesheet" crossorigin href="(\/assets\/[^"]+\.css)">/;
+const cssMatch = shell.match(cssLink);
+if (!cssMatch) throw new Error("index.html has no Vite stylesheet <link> to inline");
+const css = fs.readFileSync(path.join(dist, cssMatch[1]), "utf8");
+if (/<\/style/i.test(css) || /url\((?!["']?(data:|\/|https?:))/.test(css)) {
+  throw new Error("CSS contains </style or a relative url(): it can't be inlined safely");
+}
+const template = shell.replace(cssLink, () => `<style>${css}</style>`);
 
 const sitemap = fs.readFileSync(path.join(root, "public", "sitemap.xml"), "utf8");
 const paths = [...sitemap.matchAll(/<loc>https?:\/\/[^/<]+(\/[^<]*)?<\/loc>/g)].map(
