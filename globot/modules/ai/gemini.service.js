@@ -13,7 +13,10 @@ export const getGeminiResponse = async ({
 
   try {
     const model = genAI.getGenerativeModel({
-      model: "gemini-2.0-flash",
+      // Fixed model versions get retired by Google (gemini-2.0-flash was), which
+      // breaks every AI reply. "gemini-flash-latest" always points to the current
+      // Flash model; set GEMINI_MODEL to pin a specific version instead.
+      model: process.env.GEMINI_MODEL || "gemini-flash-latest",
     });
 
     const prompt = `

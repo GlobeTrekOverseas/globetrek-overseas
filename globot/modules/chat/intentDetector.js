@@ -60,6 +60,19 @@ const INTENTS = {
   ],
 };
 
+// Match keywords as whole words: plain substring matching made "pr" match inside
+// "program"/"approx" (VISA_QUERY) and "ms" inside "terms" (COURSE_SELECTION).
+const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const KEYWORD_PATTERNS = Object.fromEntries(
+  Object.entries(INTENTS).map(([intent, keywords]) => [
+    intent,
+    keywords.map((word) => ({
+      word,
+      re: new RegExp(`\\b${escapeRegex(word)}\\b`),
+    })),
+  ])
+);
+
 export const detectIntent = (text) => {
   const message = text.toLowerCase();
 
@@ -69,8 +82,9 @@ export const detectIntent = (text) => {
     matchedKeywords: [],
   };
 
-  for (const [intent, keywords] of Object.entries(INTENTS)) {
-    const matches = keywords.filter((word) => message.includes(word));
+  for (const [intent, patterns] of Object.entries(KEYWORD_PATTERNS)) {
+    const keywords = INTENTS[intent];
+    const matches = patterns.filter(({ re }) => re.test(message)).map(({ word }) => word);
 
     if (matches.length > 0) {
       const confidence = Math.min(1, matches.length / keywords.length + 0.3);

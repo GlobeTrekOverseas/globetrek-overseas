@@ -14,7 +14,9 @@ export const findBestKBMatch = async ({ intent, message, lead }) => {
 
     $or: [
       { keywords: { $in: keywords } },
-      { question: { $regex: message, $options: "i" } },
+      // Escape the visitor's text: used raw, characters like "(" or "[" make the
+      // query throw, and crafted input could make the regex very slow.
+      { question: { $regex: message.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), $options: "i" } },
     ],
   };
 

@@ -11,7 +11,12 @@ import { intentToLeadFieldMap } from "./intentToLeadMap.js";
 import { createEscalation } from "../escalation/escalation.service.js";
 import { findBestKBMatch } from "../knowledgeBase/knowledgeBase.service.js";
 import { getGeminiResponse } from "../ai/gemini.service.js";
-import { extractName, extractEmail } from "../leads/leadCapture.util.js";
+import {
+  extractName,
+  extractEmail,
+  extractPhone,
+} from "../leads/leadCapture.util.js";
+import { getFallbackReply } from "./fallbackReplies.js";
 
 // Start a new chat session
 
@@ -165,6 +170,25 @@ export const sendMessage = async (req, res) => {
     //  NORMAL CHAT FLOW STARTS HERE
     // ===============================
 
+    // PHONE: save a phone number whenever the visitor shares one
+    // (a lead needs a phone number to count as qualified).
+    const phone = extractPhone(message);
+    if (phone) {
+      await updateLeadField(sessionId, "phone", phone);
+      lead.phone = phone;
+
+      botReply = `Thanks! I’ve noted your number (${phone}). A GlobeTrek counselor will call you soon, usually within one working day. Meanwhile, feel free to ask me about courses, costs, visas or IELTS.`;
+
+      if (isLeadQualified(lead)) {
+        lead.status = "qualified";
+        lead.captureStage = "QUALIFIED";
+        await lead.save();
+      }
+
+      await ChatMessage.create({ sessionId, sender: "bot", message: botReply });
+      return res.json({ success: true, intent: "PHONE_SHARED", reply: botReply });
+    }
+
     // 3️ Detect intent
     const { intent, confidence } = detectIntent(message);
 
@@ -178,6 +202,8 @@ export const sendMessage = async (req, res) => {
     const leadField = intentToLeadFieldMap[intent];
     if (leadField && !lead[leadField]) {
       await updateLeadField(sessionId, leadField, message);
+      // Keep the in-memory copy in step, so the qualification check below sees it.
+      lead[leadField] = message;
     }
 
     // 5️ Decide reply
@@ -217,15 +243,28 @@ export const sendMessage = async (req, res) => {
         }
 
         //  AI ONLY WHEN KB FAILS
-        botReply = await getGeminiResponse({
-          userMessage: message,
-          kbContext: null,
-          leadContext: {
-            country: lead.intendedCountry,
-            course: lead.intendedCourse,
-            qualification: lead.highestQualification,
-          },
-        });
+        // If the AI call fails (bad key, quota, retired model), fall through to the
+        // counselor hand-off below instead of failing the whole request with a 500.
+        try {
+          botReply = await getGeminiResponse({
+            userMessage: message,
+            kbContext: null,
+            leadContext: {
+              country: lead.intendedCountry,
+              course: lead.intendedCourse,
+              qualification: lead.highestQualification,
+            },
+          });
+        } catch (aiError) {
+          console.error("AI reply failed, escalating to a counselor:", aiError);
+          botReply = null;
+        }
+
+        // No usable AI answer: give the built-in answer for common questions
+        // (costs, English tests, visas, intakes, eligibility) if there is one.
+        if (!botReply || botReply.length < 25) {
+          botReply = getFallbackReply(intent, message, lead) || botReply;
+        }
 
         if (!botReply || botReply.length < 25) {
           await createEscalation({
@@ -235,7 +274,7 @@ export const sendMessage = async (req, res) => {
           });
 
           botReply =
-            "To ensure you get the most accurate guidance, I’ll connect you with a Globetrek Overseas counselor.";
+            "To ensure you get the most accurate guidance, I’ll connect you with a Globetrek Overseas counselor. You can also call us on +91 93113 31899 (Mon–Sat, 10 AM–6 PM).";
         }
 
         break;
